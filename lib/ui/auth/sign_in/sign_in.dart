@@ -1,0 +1,11 @@
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:provider/provider.dart';
+import 'package:whats_for_dinner/components/components.dart';
+import 'package:whats_for_dinner/core/core.dart';
+import 'package:whats_for_dinner/generated/assets.gen.dart';
+import 'package:whats_for_dinner/resources/resources.dart';
+import 'package:whats_for_dinner/utils/common_button.dart';
+
+part 'sign_in_screen.dart';
+part 'sign_in_provider.dart';

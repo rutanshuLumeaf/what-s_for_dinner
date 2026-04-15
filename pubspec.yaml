@@ -18,6 +18,16 @@ dependencies:
 
   provider: ^6.1.5+1
 
+
+
+
+  #----------- Ui -----------#
+
+  gap: ^3.0.1
+  lottie: ^3.2.0
+  flutter_svg: ^2.2.2
+
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -39,12 +49,18 @@ flutter_gen:
   integrations:
     image: true
     flutter_svg: true
+    lottie: true
 
 flutter:
   uses-material-design: true
 
   assets:
+    - assets/json/
     - assets/images/splash/
+    - assets/images/onboard/
+    - assets/icons/
+    - assets/icons/onboard/
+    - assets/icons/sign_in/
 
   fonts:
     - family: SF-Pro

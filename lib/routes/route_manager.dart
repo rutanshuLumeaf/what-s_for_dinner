@@ -21,7 +21,8 @@ class AppRoutes {
 
   Map<String, WidgetBuilder> get _authRoutes {
     return {
-      OnBoardScreen.routeName: OnBoardScreen.builder,
+      OnBoardingScreen.routeName: OnBoardingScreen.builder,
+      SignInScreen.routeName: SignInScreen.builder,
     };
   }
 

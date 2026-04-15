@@ -14,6 +14,7 @@ ThemeData _getThemeData(ColorScheme colorScheme) => ThemeData(
   visualDensity: VisualDensity.standard,
   textTheme: _textTheme(colorScheme),
   tabBarTheme: TabBarThemeData(indicatorColor: colorScheme.primary),
+  filledButtonTheme: _filledButtonThemeData(colorScheme),
   dividerTheme: DividerThemeData(
     color: colorScheme.outline,
     space: 1,
@@ -133,4 +134,14 @@ TextTheme _textTheme(ColorScheme colorScheme) {
     ),
   );
 }
+
+FilledButtonThemeData _filledButtonThemeData(ColorScheme colorScheme){
+  return FilledButtonThemeData(
+    style: FilledButton.styleFrom(
+      backgroundColor: colorScheme.primary,
+      foregroundColor: colorScheme.onPrimary,
+    )
+  );
+}
+
 

@@ -1,0 +1,64 @@
+part of 'components.dart';
+
+class GradientScaffold extends StatelessWidget {
+  final Widget body;
+
+  final PreferredSizeWidget? appBar;
+
+  final Widget? bottomNavigationBar;
+  final Color? blobColor;
+
+  const GradientScaffold({
+    super.key,
+    required this.body,
+    this.appBar,
+    this.bottomNavigationBar,
+    this.blobColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: appBar,
+      bottomNavigationBar: bottomNavigationBar,
+        body: SizedBox(
+          width: context.width,
+          child: Stack(
+            children: [
+              Positioned(
+                top: 20,
+                left: 203,
+                child: ImageFiltered(
+                  imageFilter: ImageFilter.blur(
+                    sigmaX: 222,
+                    sigmaY: 222,
+                  ),
+                  child: Opacity(
+                    opacity: 0.35,
+                    child: Container(
+                      height: 237,
+                      width: 237,
+                      decoration: BoxDecoration(
+                        color: blobColor ?? context.colorScheme.primary,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+
+              Padding(
+                padding: EdgeInsets.only(
+                  top: appBar != null
+                      ? MediaQuery.of(context).padding.top + kToolbarHeight
+                      : 0,
+                ),
+                child: body,
+              ),
+            ],
+          ),
+        ),
+    );
+  }
+}
