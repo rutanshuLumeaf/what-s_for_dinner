@@ -3,13 +3,13 @@ part of 'components.dart';
 class GradientAppBar extends StatelessWidget
     implements PreferredSizeWidget {
   final String title;
-  final bool showBack;
+  final bool? showBack;
   final VoidCallback? onBackTap;
 
   const GradientAppBar({
     super.key,
     required this.title,
-    this.showBack = true,
+    this.showBack,
     this.onBackTap,
   });
 
@@ -20,7 +20,7 @@ class GradientAppBar extends StatelessWidget
       centerTitle: true,
       elevation: 0,
 
-      leading: showBack
+      leading: (showBack ?? false || context.navigator.canPop())
           ? Padding(
         padding: const EdgeInsets.only(left: Spacing.small),
         child: Center(

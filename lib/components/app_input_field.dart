@@ -1,6 +1,5 @@
 part of 'components.dart';
 
-
 class AppInputField extends StatelessWidget {
   const AppInputField({
     super.key,
@@ -12,6 +11,7 @@ class AppInputField extends StatelessWidget {
     this.keyboardType,
     this.textInputAction,
     this.onChanged,
+    this.isDense = true,
     this.onFieldSubmitted,
     this.validator,
     this.prefixIcon,
@@ -56,6 +56,7 @@ class AppInputField extends StatelessWidget {
   final bool obscureText;
   final bool readOnly;
   final bool autoFocus;
+  final bool isDense;
 
   final int maxLines;
   final int? minLines;
@@ -69,13 +70,10 @@ class AppInputField extends StatelessWidget {
   final Color? fillColor;
   final bool showBorder;
 
-
-
   final TextStyle? textStyle;
   final TextStyle? hintStyle;
   final TextStyle? labelStyle;
   final TextStyle? errorStyle;
-
 
   final Color? borderColor;
   final Color? focusedBorderColor;
@@ -88,29 +86,33 @@ class AppInputField extends StatelessWidget {
 
     InputBorder underlineBorder(Color color) {
       return UnderlineInputBorder(
-        borderSide: BorderSide(
-          color: color,
-          width: borderWidth ?? 1,
-        ),
+        borderSide: BorderSide(color: color, width: borderWidth ?? 1),
       );
     }
 
     OutlineInputBorder outlineBorder(Color color) {
       return OutlineInputBorder(
         borderRadius: borderRadius ?? ShapeBorderRadius.medium,
-        borderSide: BorderSide(
-          color: color,
-          width: borderWidth ?? 1,
-        ),
+        borderSide: BorderSide(color: color, width: borderWidth ?? 1),
       );
     }
 
-
-    return ClipRRect(
-
-      child: Material(
-        color: Colors.transparent,
-        child: TextFormField(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (labelText != null) ...[
+          Text(
+            labelText!,
+            style:
+                labelStyle ??
+                theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: context.colorScheme.onSurface,
+                ),
+          ),
+        ],
+        Gap(Spacing.small),
+        TextFormField(
           controller: controller,
           keyboardType: keyboardType,
           textInputAction: textInputAction,
@@ -127,14 +129,16 @@ class AppInputField extends StatelessWidget {
           style: textStyle ?? theme.textTheme.bodyMedium,
           decoration: InputDecoration(
             hintText: hintText,
-            labelText: labelText,
             errorText: errorText,
-            hintStyle: hintStyle ??
+            isDense: isDense,
+            hintStyle:
+                hintStyle ??
                 theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.surfaceTint,
-                  fontWeight: FontWeight.w400
+                  fontWeight: FontWeight.w400,
                 ),
-            labelStyle: labelStyle ??
+            labelStyle:
+                labelStyle ??
                 theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -151,28 +155,29 @@ class AppInputField extends StatelessWidget {
             fillColor: context.colorScheme.surfaceContainer ?? fillColor,
             border: OutlineInputBorder(
               borderSide: BorderSide(
-                color:  context.colorScheme.surfaceContainerLow,
+                color: context.colorScheme.surfaceContainerLow,
                 width: borderWidth ?? 1,
               ),
-              borderRadius: ShapeBorderRadius.xxLarge
+              borderRadius: ShapeBorderRadius.xxLarge,
             ),
             enabledBorder: OutlineInputBorder(
               borderSide: BorderSide(
                 color: context.colorScheme.surfaceContainerLow,
                 width: borderWidth ?? 1,
               ),
-              borderRadius: ShapeBorderRadius.xxLarge
+              borderRadius: ShapeBorderRadius.xxLarge,
             ),
             focusedBorder: OutlineInputBorder(
               borderSide: BorderSide(
                 color: context.colorScheme.primary,
                 width: borderWidth ?? 1,
               ),
-              borderRadius: ShapeBorderRadius.xxLarge
+              borderRadius: ShapeBorderRadius.xxLarge,
             ),
           ),
         ),
-      ),
+
+      ],
     );
   }
 }

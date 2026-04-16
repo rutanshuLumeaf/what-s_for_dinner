@@ -4,7 +4,7 @@ class GradientScaffold extends StatelessWidget {
   final Widget body;
 
   final PreferredSizeWidget? appBar;
-
+  final bool? resizeToAvoidBottomInset;
   final Widget? bottomNavigationBar;
   final Color? blobColor;
 
@@ -13,7 +13,7 @@ class GradientScaffold extends StatelessWidget {
     required this.body,
     this.appBar,
     this.bottomNavigationBar,
-    this.blobColor,
+    this.blobColor, this.resizeToAvoidBottomInset,
   });
 
   @override
@@ -21,6 +21,7 @@ class GradientScaffold extends StatelessWidget {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: appBar,
+      resizeToAvoidBottomInset: resizeToAvoidBottomInset,
       bottomNavigationBar: bottomNavigationBar,
         body: SizedBox(
           width: context.width,

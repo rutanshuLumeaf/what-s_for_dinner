@@ -10,3 +10,4 @@ abstract base class BaseProvider extends ChangeNotifier {
 
   void initState() {}
 }
+

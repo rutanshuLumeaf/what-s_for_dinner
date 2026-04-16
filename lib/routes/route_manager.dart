@@ -23,6 +23,7 @@ class AppRoutes {
     return {
       OnBoardingScreen.routeName: OnBoardingScreen.builder,
       SignInScreen.routeName: SignInScreen.builder,
+      SignUpScreen.routeName: SignUpScreen.builder,
     };
   }
 
@@ -35,7 +36,7 @@ class AppRoutes {
         break;
 
       default:
-        return null; // Return null if route is not found
+        return null;
     }
 
     return FadePageRoute(

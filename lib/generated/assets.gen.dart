@@ -18,15 +18,15 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// Directory path: assets/icons/auth
+  $AssetsIconsAuthGen get auth => const $AssetsIconsAuthGen();
+
   /// File path: assets/icons/ic_arrow_back.svg
   SvgGenImage get icArrowBack =>
       const SvgGenImage('assets/icons/ic_arrow_back.svg');
 
   /// Directory path: assets/icons/onboard
   $AssetsIconsOnboardGen get onboard => const $AssetsIconsOnboardGen();
-
-  /// Directory path: assets/icons/sign_in
-  $AssetsIconsSignInGen get signIn => const $AssetsIconsSignInGen();
 
   /// List of all assets
   List<SvgGenImage> get values => [icArrowBack];
@@ -53,6 +53,44 @@ class $AssetsJsonGen {
   List<LottieGenImage> get values => [spalshScreenLoader];
 }
 
+class $AssetsIconsAuthGen {
+  const $AssetsIconsAuthGen();
+
+  /// File path: assets/icons/auth/ic_hide_password..svg
+  SvgGenImage get icHidePassword =>
+      const SvgGenImage('assets/icons/auth/ic_hide_password..svg');
+
+  /// File path: assets/icons/auth/ic_logo_apple.svg
+  SvgGenImage get icLogoApple =>
+      const SvgGenImage('assets/icons/auth/ic_logo_apple.svg');
+
+  /// File path: assets/icons/auth/ic_logo_google.svg
+  SvgGenImage get icLogoGoogle =>
+      const SvgGenImage('assets/icons/auth/ic_logo_google.svg');
+
+  /// File path: assets/icons/auth/ic_pass_check.svg
+  SvgGenImage get icPassCheck =>
+      const SvgGenImage('assets/icons/auth/ic_pass_check.svg');
+
+  /// File path: assets/icons/auth/ic_pass_wrong.svg
+  SvgGenImage get icPassWrong =>
+      const SvgGenImage('assets/icons/auth/ic_pass_wrong.svg');
+
+  /// File path: assets/icons/auth/ic_show_password.svg
+  SvgGenImage get icShowPassword =>
+      const SvgGenImage('assets/icons/auth/ic_show_password.svg');
+
+  /// List of all assets
+  List<SvgGenImage> get values => [
+    icHidePassword,
+    icLogoApple,
+    icLogoGoogle,
+    icPassCheck,
+    icPassWrong,
+    icShowPassword,
+  ];
+}
+
 class $AssetsIconsOnboardGen {
   const $AssetsIconsOnboardGen();
 
@@ -62,34 +100,6 @@ class $AssetsIconsOnboardGen {
 
   /// List of all assets
   List<SvgGenImage> get values => [icArrowRight];
-}
-
-class $AssetsIconsSignInGen {
-  const $AssetsIconsSignInGen();
-
-  /// File path: assets/icons/sign_in/ic_hide_password..svg
-  SvgGenImage get icHidePassword =>
-      const SvgGenImage('assets/icons/sign_in/ic_hide_password..svg');
-
-  /// File path: assets/icons/sign_in/ic_logo_apple.svg
-  SvgGenImage get icLogoApple =>
-      const SvgGenImage('assets/icons/sign_in/ic_logo_apple.svg');
-
-  /// File path: assets/icons/sign_in/ic_logo_google.svg
-  SvgGenImage get icLogoGoogle =>
-      const SvgGenImage('assets/icons/sign_in/ic_logo_google.svg');
-
-  /// File path: assets/icons/sign_in/ic_show_password.svg
-  SvgGenImage get icShowPassword =>
-      const SvgGenImage('assets/icons/sign_in/ic_show_password.svg');
-
-  /// List of all assets
-  List<SvgGenImage> get values => [
-    icHidePassword,
-    icLogoApple,
-    icLogoGoogle,
-    icShowPassword,
-  ];
 }
 
 class $AssetsImagesOnboardGen {

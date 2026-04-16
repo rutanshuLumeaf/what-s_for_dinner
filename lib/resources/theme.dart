@@ -15,6 +15,7 @@ ThemeData _getThemeData(ColorScheme colorScheme) => ThemeData(
   textTheme: _textTheme(colorScheme),
   tabBarTheme: TabBarThemeData(indicatorColor: colorScheme.primary),
   filledButtonTheme: _filledButtonThemeData(colorScheme),
+  checkboxTheme: _checkBoxThemeData(colorScheme),
   dividerTheme: DividerThemeData(
     color: colorScheme.outline,
     space: 1,
@@ -145,3 +146,16 @@ FilledButtonThemeData _filledButtonThemeData(ColorScheme colorScheme){
 }
 
 
+CheckboxThemeData? _checkBoxThemeData(ColorScheme colorScheme) {
+  return CheckboxThemeData(
+    shape: RoundedRectangleBorder(
+      borderRadius: ShapeBorderRadius.xSmall,
+    ),
+    side: BorderSide(color: colorScheme.surfaceContainerHigh,width: 1.5),
+
+    visualDensity: VisualDensity(
+      horizontal: VisualDensity.minimumDensity,
+      vertical: VisualDensity.minimumDensity,
+    ),
+  );
+}
