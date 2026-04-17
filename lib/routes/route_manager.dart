@@ -3,10 +3,14 @@ part of 'routes.dart';
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 class AppRoutes {
-  String get initRoute => SplashScreen.routeName;
+  String get initRoute =>  Preference().isLogin
+      ? DashboardScreen.routeName
+      : Preference().showOnBoarding
+      ? OnBoardingScreen.routeName
+      : SignInScreen.routeName;
 
   Route<dynamic>? onGenerateRoute(RouteSettings settings) {
-    debugPrint("Current Route :  ${settings.name}");
+    debugPrint("Current Route : ----------------------------------------------${settings.name}");
     if (!["/", SplashScreen.routeName].contains(settings.name)) {
     }
     CommonFunctions.closeKeyboard();
@@ -24,6 +28,9 @@ class AppRoutes {
       OnBoardingScreen.routeName: OnBoardingScreen.builder,
       SignInScreen.routeName: SignInScreen.builder,
       SignUpScreen.routeName: SignUpScreen.builder,
+      ForgotPasswordScreen.routeName: ForgotPasswordScreen.builder,
+      VerifyOtpScreen.routeName: VerifyOtpScreen.builder,
+      ResetPasswordScreen.routeName: ResetPasswordScreen.builder,
     };
   }
 
@@ -33,6 +40,9 @@ class AppRoutes {
     switch (settings.name) {
       case SplashScreen.routeName:
         builder = SplashScreen.builder;
+        break;
+      case DashboardScreen.routeName:
+        builder = DashboardScreen.builder;
         break;
 
       default:

@@ -84,18 +84,7 @@ class AppInputField extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    InputBorder underlineBorder(Color color) {
-      return UnderlineInputBorder(
-        borderSide: BorderSide(color: color, width: borderWidth ?? 1),
-      );
-    }
 
-    OutlineInputBorder outlineBorder(Color color) {
-      return OutlineInputBorder(
-        borderRadius: borderRadius ?? ShapeBorderRadius.medium,
-        borderSide: BorderSide(color: color, width: borderWidth ?? 1),
-      );
-    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -119,6 +108,7 @@ class AppInputField extends StatelessWidget {
           obscureText: obscureText,
           autofocus: autoFocus,
           maxLength: maxLength,
+
           readOnly: readOnly,
           maxLines: maxLines,
           minLines: minLines,
@@ -130,6 +120,7 @@ class AppInputField extends StatelessWidget {
           decoration: InputDecoration(
             hintText: hintText,
             errorText: errorText,
+            errorMaxLines: 3,
             isDense: isDense,
             hintStyle:
                 hintStyle ??
@@ -151,8 +142,8 @@ class AppInputField extends StatelessWidget {
               ),
               child: suffixIcon,
             ),
-            filled: true ?? filled,
-            fillColor: context.colorScheme.surfaceContainer ?? fillColor,
+            filled: true,
+            fillColor: context.colorScheme.surfaceContainer,
             border: OutlineInputBorder(
               borderSide: BorderSide(
                 color: context.colorScheme.surfaceContainerLow,

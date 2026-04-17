@@ -24,6 +24,7 @@ class GradientScaffold extends StatelessWidget {
       resizeToAvoidBottomInset: resizeToAvoidBottomInset,
       bottomNavigationBar: bottomNavigationBar,
         body: SizedBox(
+          height: context.height,
           width: context.width,
           child: Stack(
             children: [

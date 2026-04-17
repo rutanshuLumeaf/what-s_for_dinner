@@ -8,9 +8,10 @@ final class SignInProvider extends BaseProvider {
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
-  void _validateForm() {
+  void _signIn() {
     if (_formKey.currentState!.validate()) {
-
+      Preference().isLogin = true;
+      context.navigator.pushNamed(DashboardScreen.routeName);
     }
   }
 

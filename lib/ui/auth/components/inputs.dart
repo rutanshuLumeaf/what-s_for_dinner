@@ -41,21 +41,23 @@ class EmailField extends StatelessWidget {
   }
 }
 
-
 class PasswordField extends StatelessWidget {
   final TextEditingController passController;
+  final TextEditingController? matchController;
   final String? hintText;
   final bool isObscure;
   final Function() toggleObscure;
   final String? Function(String? value)? validator;
   final TextInputAction? textInputAction;
   final String? labelText;
-
   final ValueChanged<String>? onChanged;
+
+  final String? matchErrorText;
 
   const PasswordField({
     super.key,
     required this.passController,
+    this.matchController,
     this.hintText,
     required this.isObscure,
     required this.toggleObscure,
@@ -63,6 +65,7 @@ class PasswordField extends StatelessWidget {
     this.labelText,
     this.textInputAction,
     this.onChanged,
+    this.matchErrorText,
   });
 
   @override
@@ -76,9 +79,22 @@ class PasswordField extends StatelessWidget {
       labelText: labelText,
       onChanged: onChanged,
       validator: (value) {
-        if(value == null || value.isEmpty) {
+        if (value == null || value.isEmpty) {
           return "Please enter your password";
         }
+
+        if (!AppConstants.passwordRegExp.hasMatch(value)) {
+          return "Password must have at least 8 characters, 1 uppercase letter, 1 number, and 1 special character";
+        }
+
+        if (matchController != null && value != matchController!.text) {
+          return matchErrorText ?? "Passwords do not match";
+        }
+
+        if (validator != null) {
+          return validator!(value);
+        }
+
         return null;
       },
       suffixIcon: CommonButton.cupertino(

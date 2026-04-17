@@ -25,17 +25,20 @@ final class OnBoardingProvider extends BaseProvider {
     OnBoardingData(
       image: Assets.images.onboard.first,
       title: "Never wonder what's for dinner again",
-      subTitle: "Plan your weekly meals in minutes, and stay organized all week.",
+      subTitle:
+      "Plan your weekly meals in minutes, and stay organized all week.",
     ),
     OnBoardingData(
       image: Assets.images.onboard.second,
       title: "Turn your meal plans into smart grocery lists",
-      subTitle: "Auto-scale ingredients for any number of people no calculations needed.",
+      subTitle:
+      "Auto-scale ingredients for any number of people no calculations needed.",
     ),
     OnBoardingData(
       image: Assets.images.onboard.third,
       title: "Simplify your weekly cooking routine",
-      subTitle: "Schedule your meals, organize your calendar, and cook stress-free every week.",
+      subTitle:
+      "Schedule your meals, organize your calendar, and cook stress-free every week.",
     ),
   ];
 
@@ -55,16 +58,26 @@ final class OnBoardingProvider extends BaseProvider {
   void nextPage() {
     if (!isLastPage) {
       pageController.nextPage(
-        duration: 300.milliseconds,
+        duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
     } else {
-      context.navigator.pushNamedAndRemoveUntil(SignInScreen.routeName, (route) => false,);
+      Preference().showOnBoarding = false;
+
+      context.navigator.pushNamedAndRemoveUntil(
+        SignInScreen.routeName,
+            (route) => false,
+      );
     }
   }
 
   void skip() {
-    context.navigator.pushNamedAndRemoveUntil(SignInScreen.routeName, (route) => false,);
+    Preference().showOnBoarding = false;
+
+    context.navigator.pushNamedAndRemoveUntil(
+      SignInScreen.routeName,
+          (route) => false,
+    );
   }
 
   @override

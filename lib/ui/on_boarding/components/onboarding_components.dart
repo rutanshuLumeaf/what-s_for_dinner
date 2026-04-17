@@ -2,7 +2,7 @@ part of '../onboarding.dart';
 
 
 class _OnBoardingImage extends StatelessWidget {
-  const _OnBoardingImage({super.key});
+  const _OnBoardingImage();
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +39,7 @@ class _OnBoardingImage extends StatelessWidget {
 
 
 class _OnBoardingDetails extends StatelessWidget {
-  const _OnBoardingDetails({super.key});
+  const _OnBoardingDetails();
 
   @override
   Widget build(BuildContext context) {

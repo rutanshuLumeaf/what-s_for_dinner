@@ -14,15 +14,21 @@ final class SignUpProvider extends BaseProvider {
   bool _isConfirmObscure = true;
   bool _isAgree = false;
 
+  bool isPasswordValid(String password) {
+    final hasMinLength = password.length >= 8;
+    final hasUppercase = RegExp(r'[A-Z]').hasMatch(password);
+    final hasNumber = RegExp(r'[0-9]').hasMatch(password);
+    final hasSpecialChar =
+    RegExp(r'[!@#\$%^&*(),.?":{}|<>_\-\\/]').hasMatch(password);
+
+    return hasMinLength && hasUppercase && hasNumber && hasSpecialChar;
+  }
+
   void toggleAgree() {
     _isAgree = !_isAgree;
     notifyListeners();
   }
 
-  void _validateForm() {
-    if (_formKey.currentState!.validate()) {
-    }
-  }
   void toggleObscure() {
     _isObscure = !_isObscure;
     notifyListeners();
@@ -33,6 +39,26 @@ final class SignUpProvider extends BaseProvider {
     notifyListeners();
   }
 
+  bool validateAndSubmit() {
+    final isValidForm = _formKey.currentState!.validate();
+    if (!isValidForm) return false;
+
+
+
+    if (!_isAgree) {
+      context.showErrorMessage(title: "Please accept Terms & Privacy Policy");
+      return false;
+    }
+
+    _createAccount();
+    return true;
+  }
+
+  void _createAccount() {
+    context.showSuccessMessage(title: "account created");
+    Preference().isLogin = true;
+    context.navigator.pushNamed(DashboardScreen.routeName);
+  }
 
   @override
   void dispose() {

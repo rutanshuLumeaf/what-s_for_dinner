@@ -5,17 +5,20 @@ class PrimaryButton extends StatelessWidget {
   final VoidCallback onTap;
   final double? height;
   final double? width;
-  const PrimaryButton({super.key, required this.child, required this.onTap, this.height, this.width});
+  final EdgeInsetsGeometry? margin;
+  
+  const PrimaryButton({super.key, required this.child, required this.onTap, this.height, this.width, this.margin});
 
   @override
   Widget build(BuildContext context) {
     return CommonButton.cupertino(
       onTap: onTap,
       child: Container(
+        margin: margin,
         alignment: Alignment.center,
-        height: height,
+        height: height ?? 44,
         width: width,
-        padding: EdgeInsets.symmetric(vertical: Spacing.medium,horizontal: Spacing.large),
+        padding: EdgeInsets.symmetric(horizontal: Spacing.large),
         decoration: BoxDecoration(
           gradient: AppGradients.filledButtonGradient,
           borderRadius: ShapeBorderRadius.xLarge,

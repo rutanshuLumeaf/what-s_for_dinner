@@ -90,7 +90,7 @@ class _IconButton extends StatelessWidget {
         // splashRadius: 2,
           alignment: Alignment.center,
           padding: padding ?? EdgeInsets.zero,
-          highlightColor: context.colorScheme.onSurfaceVariant.withOpacity(.1),
+          highlightColor: context.colorScheme.onSurfaceVariant.withColorOpacity(.1),
           onPressed: onTap,
           icon: child),
     );
