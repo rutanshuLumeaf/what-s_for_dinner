@@ -14,8 +14,8 @@ final class VerifyOtpProvider extends BaseProvider {
   }
   final String email;
 
-  final TextEditingController _otpController = TextEditingController();
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final TextEditingController otpController = TextEditingController();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   int secondsRemaining = 90;
 
@@ -42,14 +42,14 @@ final class VerifyOtpProvider extends BaseProvider {
 
   void resendCode() {
     _startTimer();
-    _otpController.clear();
+    otpController.clear();
     context.showSuccessMessage(title: "OTP resent");
 
   }
 
 
   void _validateForm() {
-    if (_formKey.currentState!.validate()) {
+    if (formKey.currentState!.validate()) {
       context.showSuccessMessage(title: "OTP verified");
       context.navigator.pushNamed(ResetPasswordScreen.routeName);
     }
@@ -57,7 +57,7 @@ final class VerifyOtpProvider extends BaseProvider {
 
   @override
   void dispose() {
-    _otpController.dispose();
+    otpController.dispose();
     _timer?.cancel(); //  important
     super.dispose();
   }

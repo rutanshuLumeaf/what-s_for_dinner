@@ -10,6 +10,7 @@ import 'package:whats_for_dinner/ui/auth/components/inputs.dart';
 import 'package:whats_for_dinner/ui/auth/components/password_validation.dart';
 import 'package:whats_for_dinner/ui/auth/components/social_login.dart';
 import 'package:whats_for_dinner/ui/dashboard/dashboard.dart';
+import 'package:whats_for_dinner/ui/home/home.dart';
 import 'package:whats_for_dinner/utils/common_button.dart';
 
 part 'sign_up_screen.dart';

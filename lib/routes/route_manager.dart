@@ -6,7 +6,7 @@ class AppRoutes {
   String get initRoute =>  Preference().isLogin
       ? DashboardScreen.routeName
       : Preference().showOnBoarding
-      ? OnBoardingScreen.routeName
+      ? SplashScreen.routeName
       : SignInScreen.routeName;
 
   Route<dynamic>? onGenerateRoute(RouteSettings settings) {
@@ -41,8 +41,20 @@ class AppRoutes {
       case SplashScreen.routeName:
         builder = SplashScreen.builder;
         break;
+      case HomeScreen.routeName:
+        builder = HomeScreen.builder;
+        break;
       case DashboardScreen.routeName:
         builder = DashboardScreen.builder;
+        break;
+      case CalendarScreen.routeName:
+        builder = CalendarScreen.builder;
+        break;
+      case ProfileScreen.routeName:
+        builder = ProfileScreen.builder;
+        break;
+      case CreateRecipeScreen.routeName:
+        builder = CreateRecipeScreen.builder;
         break;
 
       default:

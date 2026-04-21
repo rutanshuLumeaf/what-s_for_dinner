@@ -73,7 +73,7 @@ class _OnBoardingDetails extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: context.colorScheme.shadow,
+            color: context.colorScheme.shadow.withColorOpacity(0.12),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),

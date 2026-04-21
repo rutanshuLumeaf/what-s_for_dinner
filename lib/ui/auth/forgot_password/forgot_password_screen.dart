@@ -25,7 +25,7 @@ class ForgotPasswordScreen extends StatelessWidget {
             ) +
             EdgeInsets.only(bottom: Spacing.xxxLarge),
         child: Form(
-          key: provider._formKey,
+          key: provider.formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -46,7 +46,7 @@ class ForgotPasswordScreen extends StatelessWidget {
               ),
               Gap(Spacing.xLarge),
               EmailField(
-                passController: provider._emailController,
+                passController: provider.emailController,
                 labelText: "Email Address ",
                 hintText: "Enter your registered email",
               ),

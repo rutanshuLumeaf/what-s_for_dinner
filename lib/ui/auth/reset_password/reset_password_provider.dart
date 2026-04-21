@@ -3,9 +3,9 @@ part of 'reset_password.dart';
 final class ResetPasswordProvider extends BaseProvider {
   ResetPasswordProvider({required super.context});
 
-  final TextEditingController _passwordController = TextEditingController();
-  final TextEditingController _confirmPasswordController = TextEditingController();
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController = TextEditingController();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
    bool _isPasswordObscure = true;
    bool _isConfirmPasswordObscure = true;
@@ -21,8 +21,9 @@ final class ResetPasswordProvider extends BaseProvider {
   }
 
   void _validateForm() {
-    if (_formKey.currentState!.validate()) {
-      context.showSuccessMessage(title: "Password reset");
+    if (formKey.currentState!.validate()) {
+      context.showSuccessMessage(title: "Password reset successfully");
+      context.navigator.pushNamedAndRemoveUntil(SignInScreen.routeName, (route) => false,);
     }
   }
 

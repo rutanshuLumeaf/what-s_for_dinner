@@ -21,12 +21,24 @@ class $AssetsIconsGen {
   /// Directory path: assets/icons/auth
   $AssetsIconsAuthGen get auth => const $AssetsIconsAuthGen();
 
+  /// Directory path: assets/icons/calendar
+  $AssetsIconsCalendarGen get calendar => const $AssetsIconsCalendarGen();
+
+  /// Directory path: assets/icons/dashboard
+  $AssetsIconsDashboardGen get dashboard => const $AssetsIconsDashboardGen();
+
+  /// Directory path: assets/icons/home
+  $AssetsIconsHomeGen get home => const $AssetsIconsHomeGen();
+
   /// File path: assets/icons/ic_arrow_back.svg
   SvgGenImage get icArrowBack =>
       const SvgGenImage('assets/icons/ic_arrow_back.svg');
 
   /// Directory path: assets/icons/onboard
   $AssetsIconsOnboardGen get onboard => const $AssetsIconsOnboardGen();
+
+  /// Directory path: assets/icons/recipe
+  $AssetsIconsRecipeGen get recipe => const $AssetsIconsRecipeGen();
 
   /// List of all assets
   List<SvgGenImage> get values => [icArrowBack];
@@ -91,6 +103,154 @@ class $AssetsIconsAuthGen {
   ];
 }
 
+class $AssetsIconsCalendarGen {
+  const $AssetsIconsCalendarGen();
+
+  /// File path: assets/icons/calendar/ic_arrow_left.svg
+  SvgGenImage get icArrowLeft =>
+      const SvgGenImage('assets/icons/calendar/ic_arrow_left.svg');
+
+  /// File path: assets/icons/calendar/ic_arrow_right.svg
+  SvgGenImage get icArrowRight =>
+      const SvgGenImage('assets/icons/calendar/ic_arrow_right.svg');
+
+  /// File path: assets/icons/calendar/ic_close.svg
+  SvgGenImage get icClose =>
+      const SvgGenImage('assets/icons/calendar/ic_close.svg');
+
+  /// List of all assets
+  List<SvgGenImage> get values => [icArrowLeft, icArrowRight, icClose];
+}
+
+class $AssetsIconsDashboardGen {
+  const $AssetsIconsDashboardGen();
+
+  /// File path: assets/icons/dashboard/ic_add.svg
+  SvgGenImage get icAdd =>
+      const SvgGenImage('assets/icons/dashboard/ic_add.svg');
+
+  /// File path: assets/icons/dashboard/ic_calendar.svg
+  SvgGenImage get icCalendar =>
+      const SvgGenImage('assets/icons/dashboard/ic_calendar.svg');
+
+  /// File path: assets/icons/dashboard/ic_calendar_selected.svg
+  SvgGenImage get icCalendarSelected =>
+      const SvgGenImage('assets/icons/dashboard/ic_calendar_selected.svg');
+
+  /// File path: assets/icons/dashboard/ic_grocery.svg
+  SvgGenImage get icGrocery =>
+      const SvgGenImage('assets/icons/dashboard/ic_grocery.svg');
+
+  /// File path: assets/icons/dashboard/ic_grocery_selected.svg
+  SvgGenImage get icGrocerySelected =>
+      const SvgGenImage('assets/icons/dashboard/ic_grocery_selected.svg');
+
+  /// File path: assets/icons/dashboard/ic_home.svg
+  SvgGenImage get icHome =>
+      const SvgGenImage('assets/icons/dashboard/ic_home.svg');
+
+  /// File path: assets/icons/dashboard/ic_home_selected.svg
+  SvgGenImage get icHomeSelected =>
+      const SvgGenImage('assets/icons/dashboard/ic_home_selected.svg');
+
+  /// File path: assets/icons/dashboard/ic_profiel.svg
+  SvgGenImage get icProfiel =>
+      const SvgGenImage('assets/icons/dashboard/ic_profiel.svg');
+
+  /// File path: assets/icons/dashboard/ic_profile.svg
+  SvgGenImage get icProfile =>
+      const SvgGenImage('assets/icons/dashboard/ic_profile.svg');
+
+  /// File path: assets/icons/dashboard/ic_profile_selected.svg
+  SvgGenImage get icProfileSelected =>
+      const SvgGenImage('assets/icons/dashboard/ic_profile_selected.svg');
+
+  /// List of all assets
+  List<SvgGenImage> get values => [
+    icAdd,
+    icCalendar,
+    icCalendarSelected,
+    icGrocery,
+    icGrocerySelected,
+    icHome,
+    icHomeSelected,
+    icProfiel,
+    icProfile,
+    icProfileSelected,
+  ];
+}
+
+class $AssetsIconsHomeGen {
+  const $AssetsIconsHomeGen();
+
+  /// File path: assets/icons/home/ic_clock.svg
+  SvgGenImage get icClock =>
+      const SvgGenImage('assets/icons/home/ic_clock.svg');
+
+  /// File path: assets/icons/home/ic_delete.svg
+  SvgGenImage get icDelete =>
+      const SvgGenImage('assets/icons/home/ic_delete.svg');
+
+  /// File path: assets/icons/home/ic_empty_view.svg
+  SvgGenImage get icEmptyView =>
+      const SvgGenImage('assets/icons/home/ic_empty_view.svg');
+
+  /// File path: assets/icons/home/ic_export.svg
+  SvgGenImage get icExport =>
+      const SvgGenImage('assets/icons/home/ic_export.svg');
+
+  /// File path: assets/icons/home/ic_eye.svg
+  SvgGenImage get icEye => const SvgGenImage('assets/icons/home/ic_eye.svg');
+
+  /// File path: assets/icons/home/ic_items.svg
+  SvgGenImage get icItems =>
+      const SvgGenImage('assets/icons/home/ic_items.svg');
+
+  /// File path: assets/icons/home/ic_items_black.svg
+  SvgGenImage get icItemsBlack =>
+      const SvgGenImage('assets/icons/home/ic_items_black.svg');
+
+  /// File path: assets/icons/home/ic_kcal.svg
+  SvgGenImage get icKcal => const SvgGenImage('assets/icons/home/ic_kcal.svg');
+
+  /// File path: assets/icons/home/ic_people.svg
+  SvgGenImage get icPeople =>
+      const SvgGenImage('assets/icons/home/ic_people.svg');
+
+  /// File path: assets/icons/home/ic_people_black.svg
+  SvgGenImage get icPeopleBlack =>
+      const SvgGenImage('assets/icons/home/ic_people_black.svg');
+
+  /// File path: assets/icons/home/ic_receipe_edit.svg
+  SvgGenImage get icReceipeEdit =>
+      const SvgGenImage('assets/icons/home/ic_receipe_edit.svg');
+
+  /// File path: assets/icons/home/ic_recipe_cell_options.svg
+  SvgGenImage get icRecipeCellOptions =>
+      const SvgGenImage('assets/icons/home/ic_recipe_cell_options.svg');
+
+  /// File path: assets/icons/home/ic_share.svg
+  SvgGenImage get icShare =>
+      const SvgGenImage('assets/icons/home/ic_share.svg');
+
+  /// List of all assets
+  List<SvgGenImage> get values => [
+    icClock,
+    icDelete,
+    icEmptyView,
+    icExport,
+    icEye,
+    icItems,
+    icItemsBlack,
+    icKcal,
+    icPeople,
+    icPeopleBlack,
+    icReceipeEdit,
+    icRecipeCellOptions,
+    icShare,
+  ];
+}
+
 class $AssetsIconsOnboardGen {
   const $AssetsIconsOnboardGen();
 
@@ -100,6 +260,43 @@ class $AssetsIconsOnboardGen {
 
   /// List of all assets
   List<SvgGenImage> get values => [icArrowRight];
+}
+
+class $AssetsIconsRecipeGen {
+  const $AssetsIconsRecipeGen();
+
+  /// File path: assets/icons/recipe/ic_add.svg
+  SvgGenImage get icAdd => const SvgGenImage('assets/icons/recipe/ic_add.svg');
+
+  /// File path: assets/icons/recipe/ic_carrot.svg
+  SvgGenImage get icCarrot =>
+      const SvgGenImage('assets/icons/recipe/ic_carrot.svg');
+
+  /// File path: assets/icons/recipe/ic_close.svg
+  SvgGenImage get icClose =>
+      const SvgGenImage('assets/icons/recipe/ic_close.svg');
+
+  /// File path: assets/icons/recipe/ic_notes.svg
+  SvgGenImage get icNotes =>
+      const SvgGenImage('assets/icons/recipe/ic_notes.svg');
+
+  /// File path: assets/icons/recipe/ic_quantity.svg
+  SvgGenImage get icQuantity =>
+      const SvgGenImage('assets/icons/recipe/ic_quantity.svg');
+
+  /// File path: assets/icons/recipe/ic_upload.svg
+  SvgGenImage get icUpload =>
+      const SvgGenImage('assets/icons/recipe/ic_upload.svg');
+
+  /// List of all assets
+  List<SvgGenImage> get values => [
+    icAdd,
+    icCarrot,
+    icClose,
+    icNotes,
+    icQuantity,
+    icUpload,
+  ];
 }
 
 class $AssetsImagesOnboardGen {

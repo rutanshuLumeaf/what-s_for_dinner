@@ -2,23 +2,40 @@ part of 'components.dart';
 
 class GradientAppBar extends StatelessWidget
     implements PreferredSizeWidget {
-  final String title;
+  final String? title;
+  final Widget? titleWidget;
+  final TextStyle? titleStyle;
   final bool? showBack;
   final VoidCallback? onBackTap;
+  final double? titleSpacing;
+  final bool? centerTitle;
+  final double? height;
+  final bool? showDivider;
 
   const GradientAppBar({
     super.key,
-    required this.title,
+    this.title,
+    this.centerTitle,
+    this.titleWidget,
     this.showBack,
     this.onBackTap,
+    this.titleStyle,
+    this.titleSpacing,
+    this.height, this.showDivider = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    final showDivider = this.showDivider ?? false;
     return AppBar(
       backgroundColor: Colors.transparent,
-      centerTitle: true,
       elevation: 0,
+      automaticallyImplyLeading: false,
+      centerTitle: centerTitle ?? true,
+
+      toolbarHeight: height ?? kToolbarHeight,
+
+      titleSpacing: titleSpacing,
 
       leading: (showBack ?? false || context.navigator.canPop())
           ? Padding(
@@ -49,17 +66,22 @@ class GradientAppBar extends StatelessWidget
         ),
       )
           : null,
-
-      title: Text(
-        title,
-        style: context.textTheme.bodyLarge?.copyWith(
-          fontWeight: FontWeight.w500,
-          color: context.colorScheme.onSurface,
-        ),
-      ),
+      bottom:
+          showDivider ?
+      PreferredSize(preferredSize: preferredSize, child:  Divider()) : null,
+      title: titleWidget ??
+          Text(
+            title!,
+            style: titleStyle ?? context.textTheme.bodyLarge!.copyWith(
+              color: context.colorScheme.onSurface,
+              fontWeight: FontWeight.w500
+            ),
+          ),
     );
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize {
+    return Size.fromHeight(height ?? kToolbarHeight);
+  }
 }

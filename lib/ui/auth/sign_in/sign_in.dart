@@ -11,6 +11,7 @@ import 'package:whats_for_dinner/ui/auth/components/social_login.dart';
 import 'package:whats_for_dinner/ui/auth/forgot_password/forgot_password.dart';
 import 'package:whats_for_dinner/ui/auth/sign_up/sign_up.dart';
 import 'package:whats_for_dinner/ui/dashboard/dashboard.dart';
+import 'package:whats_for_dinner/ui/home/home.dart';
 import 'package:whats_for_dinner/utils/app_constant.dart';
 import 'package:whats_for_dinner/utils/common_button.dart';
 

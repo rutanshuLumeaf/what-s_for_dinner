@@ -68,7 +68,7 @@ class _Body extends StatelessWidget {
           ) +
           const EdgeInsets.only(bottom: Spacing.xxxLarge),
       child: Form(
-        key: provider._formKey,
+        key: provider.formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -93,7 +93,7 @@ class _Body extends StatelessWidget {
             const Gap(Spacing.xLarge),
 
             Pinput(
-              controller: provider._otpController,
+              controller: provider.otpController,
               length: 6,
               autofocus: true,
               separatorBuilder: (index) => Gap(Spacing.small),
@@ -151,7 +151,7 @@ class _Body extends StatelessWidget {
 
             Center(
               child: canResend
-                  ? GestureDetector(
+                  ? CommonButton.cupertino(
                       onTap: provider.resendCode,
                       child: Text(
                         "Resend Code",

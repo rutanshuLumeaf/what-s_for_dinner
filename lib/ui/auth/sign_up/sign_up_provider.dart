@@ -3,12 +3,12 @@ part of 'sign_up.dart';
 final class SignUpProvider extends BaseProvider {
   SignUpProvider({required super.context});
 
-  final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
-  final TextEditingController _confirmPasswordController = TextEditingController();
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController = TextEditingController();
 
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   bool _isObscure = true;
   bool _isConfirmObscure = true;
@@ -40,7 +40,7 @@ final class SignUpProvider extends BaseProvider {
   }
 
   bool validateAndSubmit() {
-    final isValidForm = _formKey.currentState!.validate();
+    final isValidForm = formKey.currentState!.validate();
     if (!isValidForm) return false;
 
 
@@ -62,10 +62,10 @@ final class SignUpProvider extends BaseProvider {
 
   @override
   void dispose() {
-    _nameController.dispose();
-    _emailController.dispose();
-    _passwordController.dispose();
-    _confirmPasswordController.dispose();
+    nameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
     super.dispose();
   }
 }

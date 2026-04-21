@@ -149,21 +149,21 @@ class AppInputField extends StatelessWidget {
                 color: context.colorScheme.surfaceContainerLow,
                 width: borderWidth ?? 1,
               ),
-              borderRadius: ShapeBorderRadius.xxLarge,
+              borderRadius: ShapeBorderRadius.xLarge,
             ),
             enabledBorder: OutlineInputBorder(
               borderSide: BorderSide(
                 color: context.colorScheme.surfaceContainerLow,
                 width: borderWidth ?? 1,
               ),
-              borderRadius: ShapeBorderRadius.xxLarge,
+              borderRadius: ShapeBorderRadius.xLarge,
             ),
             focusedBorder: OutlineInputBorder(
               borderSide: BorderSide(
                 color: context.colorScheme.primary,
                 width: borderWidth ?? 1,
               ),
-              borderRadius: ShapeBorderRadius.xxLarge,
+              borderRadius: ShapeBorderRadius.xLarge,
             ),
           ),
         ),

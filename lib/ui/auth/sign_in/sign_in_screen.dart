@@ -15,7 +15,7 @@ class SignInScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GradientScaffold(
-      appBar: const GradientAppBar(title: "Sign In"),
+      appBar: const GradientAppBar(title: "Sign In",showBack: false,),
 
       body: SingleChildScrollView(
         padding:
@@ -38,7 +38,7 @@ class _Body extends StatelessWidget {
     final provider = context.read<SignInProvider>();
 
     return Form(
-      key: provider._formKey,
+      key: provider.formKey,
 
       child: Expanded(
         child: Column(
@@ -66,7 +66,7 @@ class _Body extends StatelessWidget {
 
             EmailField(
               labelText: "Email Address",
-              passController: provider._emailController,
+              passController: provider.emailController,
               hintText: "Enter your email address",
               textInputAction: TextInputAction.next,
               validator: (value) {
@@ -84,7 +84,7 @@ class _Body extends StatelessWidget {
             PasswordField(
               labelText: "Password",
               hintText: "Enter your password",
-              passController: provider._passwordController,
+              passController: provider.passwordController,
               isObscure: provider._isObscure,
               toggleObscure: provider.toggleObscure,
               validator: (value) {

@@ -3,13 +3,13 @@ part of 'sign_in.dart';
 final class SignInProvider extends BaseProvider {
   SignInProvider({required super.context});
 
-  final TextEditingController _passwordController = TextEditingController();
-  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
 
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   void _signIn() {
-    if (_formKey.currentState!.validate()) {
+    if (formKey.currentState!.validate()) {
       Preference().isLogin = true;
       context.navigator.pushNamed(DashboardScreen.routeName);
     }
@@ -17,8 +17,8 @@ final class SignInProvider extends BaseProvider {
 
   @override
   void dispose() {
-    _passwordController.dispose();
-    _emailController.dispose();
+    passwordController.dispose();
+    emailController.dispose();
     super.dispose();
   }
 

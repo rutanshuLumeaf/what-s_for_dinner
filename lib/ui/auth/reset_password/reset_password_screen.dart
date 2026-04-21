@@ -47,7 +47,7 @@ class ResetPasswordScreen extends StatelessWidget {
             ) +
             EdgeInsets.only(bottom: Spacing.xxxLarge),
         child: Form(
-          key: provider._formKey,
+          key: provider.formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -68,7 +68,7 @@ class ResetPasswordScreen extends StatelessWidget {
               ),
               Gap(Spacing.xLarge),
               PasswordField(
-                passController: provider._passwordController,
+                passController: provider.passwordController,
                 labelText: "New Password",
                 hintText: "Enter your new password",
                 isObscure: obscure,
@@ -77,8 +77,8 @@ class ResetPasswordScreen extends StatelessWidget {
               ),
               Gap(Spacing.normal),
               PasswordField(
-                passController: provider._confirmPasswordController,
-                matchController: provider._passwordController,
+                passController: provider.confirmPasswordController,
+                matchController: provider.passwordController,
                 labelText: "Confirm Password",
                 hintText: "Enter your Confirm Password",
                 isObscure: confirmObscure,

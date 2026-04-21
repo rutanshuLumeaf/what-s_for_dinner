@@ -1,14 +1,19 @@
 part of 'resources.dart';
 
-ThemeData get lightTheme => _getThemeData(_lightColorScheme);
+ThemeData get lightTheme =>
+    _getThemeData(_lightColorScheme, recipeCategoryColor);
 
-ThemeData _getThemeData(ColorScheme colorScheme) => ThemeData(
+ThemeData _getThemeData(
+  ColorScheme colorScheme,
+  RecipeCategoryColor recipeCategoryColor,
+) => ThemeData(
   useMaterial3: true,
   fontFamily: FontFamily.sFPro,
   colorScheme: colorScheme,
   brightness: colorScheme.brightness,
   scaffoldBackgroundColor: colorScheme.surface,
   primaryColor: colorScheme.primary,
+  extensions: {recipeCategoryColor},
   canvasColor: colorScheme.surface,
   indicatorColor: colorScheme.primary,
   visualDensity: VisualDensity.standard,
@@ -21,11 +26,7 @@ ThemeData _getThemeData(ColorScheme colorScheme) => ThemeData(
     space: 1,
     thickness: 1,
   ),
-
-
 );
-
-
 
 ColorScheme get _lightColorScheme => ColorScheme(
   brightness: Brightness.light,
@@ -44,18 +45,25 @@ ColorScheme get _lightColorScheme => ColorScheme(
   surfaceBright: Color(0xFF000000),
   surfaceDim: Color(0xFF010101),
   surfaceContainer: Color(0xFFFFFFFF),
-  surfaceContainerLow: Color(0xFFE4E7EC),
+    surfaceContainerLow: Color(0xFFE4E7EC),
   surfaceContainerLowest: Color(0xFFF5F7FA),
-  onSurfaceVariant: Color(0xFF475467),
+onSurfaceVariant: Color(0xFF475467),
   surfaceTint: Color(0xFF667085),
   surfaceContainerHigh: Color(0xFF98A2B3),
   outline: Color(0xFFD0D5DD),
   outlineVariant: Color(0xFFBFE8D0),
-  shadow: Color(0xFF000000).withColorOpacity(0.12),
+  shadow: Color(0xFF000000),
 );
 
+RecipeCategoryColor get recipeCategoryColor => RecipeCategoryColor(
+  breakfast: Color(0xFF41A755),
+  breakfastBackground: Color(0xFFE6F6ED),
+  lunch: Color(0xFF3D72D1),
+  lunchBackground: Color(0xFFE6F0F8),
+  dinner: Color(0xFFFF8C00),
+  dinnerBackground: Color(0xFFFFF3E6),
+);
 
-    
 TextTheme _textTheme(ColorScheme colorScheme) {
   return TextTheme(
     displayLarge: TextStyle(
@@ -137,22 +145,19 @@ TextTheme _textTheme(ColorScheme colorScheme) {
   );
 }
 
-FilledButtonThemeData _filledButtonThemeData(ColorScheme colorScheme){
+FilledButtonThemeData _filledButtonThemeData(ColorScheme colorScheme) {
   return FilledButtonThemeData(
     style: FilledButton.styleFrom(
       backgroundColor: colorScheme.primary,
       foregroundColor: colorScheme.onPrimary,
-    )
+    ),
   );
 }
 
-
 CheckboxThemeData? _checkBoxThemeData(ColorScheme colorScheme) {
   return CheckboxThemeData(
-    shape: RoundedRectangleBorder(
-      borderRadius: ShapeBorderRadius.xSmall,
-    ),
-    side: BorderSide(color: colorScheme.surfaceContainerHigh,width: 1.5),
+    shape: RoundedRectangleBorder(borderRadius: ShapeBorderRadius.xSmall),
+    side: BorderSide(color: colorScheme.surfaceContainerHigh, width: 1.5),
 
     visualDensity: VisualDensity(
       horizontal: VisualDensity.minimumDensity,

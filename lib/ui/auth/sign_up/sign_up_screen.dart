@@ -49,7 +49,7 @@ class _Body extends StatelessWidget {
           EdgeInsets.only(bottom: context.padding.bottom),
 
       child: Form(
-        key: provider._formKey,
+        key: provider.formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -75,7 +75,7 @@ class _Body extends StatelessWidget {
 
             AppInputField(
               hintText: "Enter your full name",
-              controller: provider._nameController,
+              controller: provider.nameController,
               labelText: "Full name",
               textInputAction: TextInputAction.next,
               validator: (value) {
@@ -90,7 +90,7 @@ class _Body extends StatelessWidget {
 
             EmailField(
               labelText: "Email Address",
-              passController: provider._emailController,
+              passController: provider.emailController,
               hintText: "Enter your email address",
               textInputAction: TextInputAction.next,
             ),
@@ -100,7 +100,7 @@ class _Body extends StatelessWidget {
             PasswordField(
               hintText: "Create a password",
               labelText: "Password",
-              passController: provider._passwordController,
+              passController: provider.passwordController,
               isObscure: obscure,
               toggleObscure: provider.toggleObscure,
               textInputAction: TextInputAction.next,
@@ -108,18 +108,18 @@ class _Body extends StatelessWidget {
 
             const Gap(Spacing.small),
 
-            PasswordValidations(controller: provider._passwordController),
+            PasswordValidations(controller: provider.passwordController),
 
             const Gap(Spacing.medium),
 
             PasswordField(
               hintText: "Re-enter your password",
               labelText: "Confirm Password",
-              passController: provider._confirmPasswordController,
+              passController: provider.confirmPasswordController,
               isObscure: confirmObscure,
               toggleObscure: provider.toggleConfirmObscure,
               textInputAction: TextInputAction.done,
-              matchController: provider._passwordController,
+              matchController: provider.passwordController,
             ),
             Gap(Spacing.normal),
             CommonButton.cupertino(

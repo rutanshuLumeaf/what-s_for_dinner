@@ -1,5 +1,5 @@
 name: whats_for_dinner
-description: "A new Flutter project."
+description: "What's for dinner app"
 
 publish_to: 'none'
 
@@ -15,7 +15,6 @@ dependencies:
   cupertino_icons: ^1.0.8
 
   #----------- state management -----------#
-
   provider: ^6.1.5+1
 
 
@@ -23,13 +22,22 @@ dependencies:
   shared_preferences: ^2.5.3
 
 
-  #----------- Ui -----------#
 
+  #-------------------------------- Utils --------------------------------#
+  extended_image: ^10.0.1
+  permission_handler: ^12.0.1
+  device_info_plus: ^12.0.0
+
+  #-------------------------------- Ui --------------------------------#
   gap: ^3.0.1
   lottie: ^3.2.0
   flutter_svg: ^2.2.2
   pinput: ^6.0.2
-
+  shimmer: ^3.0.0
+  carousel_slider: ^5.1.2
+  table_calendar: ^3.2.0
+  dropdown_button2: ^3.0.0
+  image_picker: ^1.2.1
 
 dev_dependencies:
   flutter_test:
@@ -39,14 +47,12 @@ dev_dependencies:
 
 
 
-  #----------- auto generators -----------#
-
+  #-------------------------------- Auto generator --------------------------------#
   build_runner: ^2.10.4
   flutter_gen_runner: ^5.12.0
 
 
 #-------------------------------- Assets generator --------------------------------#
-
 flutter_gen:
   output: lib/generated
   integrations:
@@ -64,6 +70,10 @@ flutter:
     - assets/icons/
     - assets/icons/onboard/
     - assets/icons/auth/
+    - assets/icons/home/
+    - assets/icons/dashboard/
+    - assets/icons/calendar/
+    - assets/icons/recipe/
 
   fonts:
     - family: SF-Pro

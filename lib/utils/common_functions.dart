@@ -1,7 +1,15 @@
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 
 class CommonFunctions{
   static void closeKeyboard() => FocusManager.instance.primaryFocus?.unfocus();
+
+
+  static Future<int> getAndroidVersion() async {
+    DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    return androidInfo.version.sdkInt;
+  }
 
   static String maskEmail(String email) {
     final parts = email.split('@');
