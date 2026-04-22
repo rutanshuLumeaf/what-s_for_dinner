@@ -268,6 +268,10 @@ class $AssetsIconsRecipeGen {
   /// File path: assets/icons/recipe/ic_add.svg
   SvgGenImage get icAdd => const SvgGenImage('assets/icons/recipe/ic_add.svg');
 
+  /// File path: assets/icons/recipe/ic_camera.svg
+  SvgGenImage get icCamera =>
+      const SvgGenImage('assets/icons/recipe/ic_camera.svg');
+
   /// File path: assets/icons/recipe/ic_carrot.svg
   SvgGenImage get icCarrot =>
       const SvgGenImage('assets/icons/recipe/ic_carrot.svg');
@@ -276,9 +280,25 @@ class $AssetsIconsRecipeGen {
   SvgGenImage get icClose =>
       const SvgGenImage('assets/icons/recipe/ic_close.svg');
 
+  /// File path: assets/icons/recipe/ic_edit.svg
+  SvgGenImage get icEdit =>
+      const SvgGenImage('assets/icons/recipe/ic_edit.svg');
+
+  /// File path: assets/icons/recipe/ic_gallery.svg
+  SvgGenImage get icGallery =>
+      const SvgGenImage('assets/icons/recipe/ic_gallery.svg');
+
+  /// File path: assets/icons/recipe/ic_kcal.svg
+  SvgGenImage get icKcal =>
+      const SvgGenImage('assets/icons/recipe/ic_kcal.svg');
+
   /// File path: assets/icons/recipe/ic_notes.svg
   SvgGenImage get icNotes =>
       const SvgGenImage('assets/icons/recipe/ic_notes.svg');
+
+  /// File path: assets/icons/recipe/ic_people.svg
+  SvgGenImage get icPeople =>
+      const SvgGenImage('assets/icons/recipe/ic_people.svg');
 
   /// File path: assets/icons/recipe/ic_quantity.svg
   SvgGenImage get icQuantity =>
@@ -291,9 +311,14 @@ class $AssetsIconsRecipeGen {
   /// List of all assets
   List<SvgGenImage> get values => [
     icAdd,
+    icCamera,
     icCarrot,
     icClose,
+    icEdit,
+    icGallery,
+    icKcal,
     icNotes,
+    icPeople,
     icQuantity,
     icUpload,
   ];

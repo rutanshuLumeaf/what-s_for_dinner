@@ -12,7 +12,9 @@ import 'package:whats_for_dinner/ui/dashboard/dashboard.dart';
 import 'package:whats_for_dinner/ui/home/home.dart';
 import 'package:whats_for_dinner/ui/on_boarding/onboarding.dart';
 import 'package:whats_for_dinner/ui/profile/profile.dart';
-import 'package:whats_for_dinner/ui/recipe/recipe.dart';
+import 'package:whats_for_dinner/ui/recipe/create_recipe/add_ingredient/add_ingredient.dart';
+import 'package:whats_for_dinner/ui/recipe/create_recipe/create_recipe.dart';
+import 'package:whats_for_dinner/ui/recipe/recipe_preview/recipe_preview.dart';
 import 'package:whats_for_dinner/ui/splash/splash.dart';
 import 'package:whats_for_dinner/utils/common_functions.dart';
 

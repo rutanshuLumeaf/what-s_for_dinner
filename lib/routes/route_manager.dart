@@ -56,6 +56,12 @@ class AppRoutes {
       case CreateRecipeScreen.routeName:
         builder = CreateRecipeScreen.builder;
         break;
+      case AddIngredientScreen.routeName:
+        builder = AddIngredientScreen.builder;
+        break;
+      case RecipePreviewScreen.routeName:
+        builder = RecipePreviewScreen.builder;
+        break;
 
       default:
         return null;

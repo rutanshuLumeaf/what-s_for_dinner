@@ -14,6 +14,16 @@ abstract interface class AppGradients {
     Color(0XFF41A755),
   ]);
 
+  static const Gradient ingredientActiveBorderGradient = LinearGradient(colors: [
+    Color(0XFF8FD7AF),
+    Color(0XFFBFE8D0),
+  ]);
+
+  static const Gradient ingredientBorderGradient = LinearGradient(colors: [
+    Color(0xFFF5F7FA),
+    Color(0xFFE4E7EC),
+  ]);
+
   static const Gradient  bottomBarGradient = LinearGradient(colors: [
     Color(0XFF62C78F),
     Color(0XFF41A755),

@@ -23,6 +23,7 @@ part 'border_container.dart';
 part 'primary_button.dart';
 part 'alert_message.dart';
 part 'alert_dialog.dart';
+part 'pop_up_options.dart';
 part 'shimmer_skeleton.dart';
 part 'dropdown.dart';
 part 'dashed_border.dart';

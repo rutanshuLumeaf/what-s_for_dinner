@@ -61,7 +61,7 @@ class _DashedBorderPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
 
-    // Inset the rect by half strokeWidth so the border draws fully inside
+    //border inside
     final double inset = strokeWidth / 2;
     final double r = borderRadius.clamp(0.0, size.shortestSide / 2).toDouble();
 
