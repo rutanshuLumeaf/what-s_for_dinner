@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:whats_for_dinner/components/components.dart';
 import 'package:whats_for_dinner/core/core.dart';
 import 'package:whats_for_dinner/resources/resources.dart';
+import 'package:whats_for_dinner/utils/enum.dart';
 
 part 'add_ingredient_screen.dart';
 part 'add_ingredient_provider.dart';

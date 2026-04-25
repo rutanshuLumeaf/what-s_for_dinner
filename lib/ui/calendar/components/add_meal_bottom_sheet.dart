@@ -27,8 +27,8 @@ class AddMealBottomSheet extends StatelessWidget {
       width: context.width,
       height: context.height * 0.7,
       decoration: BoxDecoration(
-        color: context.colorScheme.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        color: context.colorScheme.surfaceContainer,
+        borderRadius: const BorderRadius.vertical(top: RadiusValues.xLarge),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

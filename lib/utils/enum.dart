@@ -47,3 +47,50 @@ extension RecipeCategoryMapper on RecipeCategory {
     }
   }
 }
+
+enum DateSelectionTab {
+  singleDate(label:  "Single Date"),
+  multipleDates(label:  "Multiple Dates"),
+  dateRange(label: "Date Range");
+
+  final String label;
+  const DateSelectionTab({required this.label});
+}
+
+
+enum IngredientUnit {
+  kg(label: 'kg (Kilogram)'),
+  g(label: 'g (Gram)'),
+  mg(label: 'mg (Milligram)'),
+  ltr(label: 'ltr (Liter)'),
+  ml(label: 'ml (Milliliter)'),
+  tsp(label: 'tsp (Teaspoon)'),
+  tbsp(label: 'tbsp (Tablespoon)'),
+  cup(label: 'cup (Cup)'),
+  pc(label: 'pc (Piece)'),
+  nos(label: 'nos (Numbers)'),
+  slice(label: 'slice (Slice)'),
+  clove(label: 'clove (Clove)'),
+  pinch(label: 'pinch (Pinch)'),
+  dash(label: 'dash (Dash)'),
+  oz(label: 'oz (Ounce)'),
+  lb(label: 'lb (Pound)'),
+  handful(label: 'handful (Handful)');
+
+  final String label;
+
+  const IngredientUnit({required this.label});
+
+
+
+  static IngredientUnit? fromLabel(String? label) {
+    if (label == null) return null;
+
+    try {
+      return IngredientUnit.values
+          .firstWhere((e) => e.label == label);
+    } catch (_) {
+      return null;
+    }
+  }
+}

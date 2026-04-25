@@ -27,7 +27,6 @@ class IngredientModel {
     );
   }
 }
-
 final class AddIngredientProvider extends BaseProvider {
   AddIngredientProvider({
     required super.context,
@@ -36,51 +35,22 @@ final class AddIngredientProvider extends BaseProvider {
     if (existing != null) {
       ingredientNameController.text = existing.name;
       quantityController.text = existing.quantity;
-      selectedCategory = existing.unit;
+      selectedUnit = IngredientUnit.fromLabel(existing.unit);
       notesController.text = existing.notes;
     }
   }
 
   final TextEditingController ingredientNameController = TextEditingController();
   final TextEditingController quantityController = TextEditingController();
-  final TextEditingController unitController = TextEditingController();
   final TextEditingController notesController = TextEditingController();
-
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  @override
-  void dispose() {
-    ingredientNameController.dispose();
-    quantityController.dispose();
-    unitController.dispose();
-    notesController.dispose();
-    super.dispose();
-  }
+  final List<IngredientUnit> units = IngredientUnit.values;
 
-  final List<String> categories = [
-    'kg (Kilogram)',
-    'g (Gram)',
-    'mg (Milligram)',
-    'ltr (Liter)',
-    'ml (Milliliter)',
-    'tsp (Teaspoon)',
-    'tbsp (Tablespoon)',
-    'cup (Cup)',
-    'pc (Piece)',
-    'nos (Numbers)',
-    'slice (Slice)',
-    'clove (Clove)',
-    'pinch (Pinch)',
-    'dash (Dash)',
-    'oz (Ounce)',
-    'lb (Pound)',
-    'handful (Handful)',
-  ];
+  IngredientUnit? selectedUnit;
 
-  String? selectedCategory;
-
-  void selectCategory(String? value) {
-    selectedCategory = value;
+  void selectUnit(IngredientUnit? value) {
+    selectedUnit = value;
     notifyListeners();
   }
 
@@ -89,10 +59,19 @@ final class AddIngredientProvider extends BaseProvider {
       final ingredient = IngredientModel(
         name: ingredientNameController.text.trim(),
         quantity: quantityController.text.trim(),
-        unit: selectedCategory ?? '',
+        unit: selectedUnit?.label ?? '',
         notes: notesController.text.trim(),
       );
+
       context.navigator.pop(ingredient);
     }
+  }
+
+  @override
+  void dispose() {
+    ingredientNameController.dispose();
+    quantityController.dispose();
+    notesController.dispose();
+    super.dispose();
   }
 }

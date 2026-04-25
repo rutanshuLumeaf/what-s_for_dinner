@@ -19,18 +19,19 @@ class AddIngredientScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.read<AddIngredientProvider>();
-
     final isEditing = context.args != null;
 
-    final categories = context.select<AddIngredientProvider, List<String>>(
-          (value) => value.categories,
+    final units = context.select<AddIngredientProvider, List<IngredientUnit>>(
+          (p) => p.units,
     );
-    final selectedCategory = context.select<AddIngredientProvider, String?>(
-          (value) => value.selectedCategory,
+    final selectedUnit = context.select<AddIngredientProvider, IngredientUnit?>(
+          (p) => p.selectedUnit,
     );
 
     return GradientScaffold(
-      appBar: GradientAppBar(title: isEditing ? "Edit Ingredient" : "Add Ingredient"),
+      appBar: GradientAppBar(
+        title: isEditing ? "Edit Ingredient" : "Add Ingredient",
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(
           horizontal: Spacing.normal,
@@ -44,6 +45,10 @@ class AddIngredientScreen extends StatelessWidget {
               AppInputField(
                 labelText: "Ingredient Name",
                 hintText: "Enter ingredient name",
+                hintStyle: context.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w400,
+                  color: context.colorScheme.onSurfaceVariant,
+                ),
                 controller: provider.ingredientNameController,
                 textInputAction: TextInputAction.next,
                 validator: (value) {
@@ -61,6 +66,10 @@ class AddIngredientScreen extends StatelessWidget {
                     child: AppInputField(
                       labelText: "Quantity",
                       hintText: "Enter amount",
+                      hintStyle: context.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w400,
+                        color: context.colorScheme.onSurfaceVariant,
+                      ),
                       keyboardType: TextInputType.number,
                       textInputAction: TextInputAction.next,
                       controller: provider.quantityController,
@@ -74,22 +83,26 @@ class AddIngredientScreen extends StatelessWidget {
                   ),
                   const Gap(Spacing.normal),
                   Expanded(
-                    child: AppDropdownField<String>(
+                    child: AppDropdownField<IngredientUnit>(
                       labelText: "Unit",
                       hintText: "Select a unit",
-                      selectedValue: selectedCategory,
+                      hintStyle: context.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w400,
+                        color: context.colorScheme.onSurfaceVariant,
+                      ),
+                      selectedValue: selectedUnit,
                       dropdownTextColor: context.colorScheme.onSurfaceVariant,
-                      valueListenable: ValueNotifier(selectedCategory),
-                      items: categories
+                      valueListenable: ValueNotifier(selectedUnit),
+                      items: units
                           .map(
-                            (item) => DropdownItem<String>(
-                          value: item,
+                            (unit) => DropdownItem<IngredientUnit>(
+                          value: unit,
                           height: 32,
-                          child: Text(item),
+                          child: Text(unit.label.toString()),
                         ),
                       )
                           .toList(),
-                      onChanged: (value) => provider.selectCategory(value),
+                      onChanged: (value) => provider.selectUnit(value),
                       validator: (value) {
                         if (value == null) {
                           return "Unit is required";
@@ -104,6 +117,10 @@ class AddIngredientScreen extends StatelessWidget {
               AppInputField(
                 labelText: "Notes",
                 hintText: "Enter notes",
+                hintStyle: context.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w400,
+                  color: context.colorScheme.onSurfaceVariant,
+                ),
                 textInputAction: TextInputAction.done,
                 controller: provider.notesController,
                 validator: (value) {
@@ -130,8 +147,7 @@ class _AddIngredientBottomBar extends StatelessWidget {
     final provider = context.read<AddIngredientProvider>();
 
     return Padding(
-      padding:
-      EdgeInsets.only(bottom: context.padding.bottom) +
+      padding: EdgeInsets.only(bottom: context.padding.bottom) +
           const EdgeInsets.all(Spacing.normal),
       child: Row(
         children: [

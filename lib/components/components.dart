@@ -27,4 +27,6 @@ part 'pop_up_options.dart';
 part 'shimmer_skeleton.dart';
 part 'dropdown.dart';
 part 'dashed_border.dart';
+part 'bottom_sheet.dart';
+part 'tab_bar.dart';
 part 'image_picker_widget.dart';

@@ -9,7 +9,7 @@ class _OnBoardingImage extends StatelessWidget {
     final provider = context.read<OnBoardingProvider>();
 
     final totalPages = context.select<OnBoardingProvider, int>(
-          (p) => p.totalPages,
+          (value) => value.totalPages,
     );
 
     return PageView.builder(
@@ -46,19 +46,19 @@ class _OnBoardingDetails extends StatelessWidget {
     final provider = context.read<OnBoardingProvider>();
 
     final currentIndex = context.select<OnBoardingProvider, int>(
-          (p) => p.currentIndex,
+          (value) => value.currentIndex,
     );
     final totalPages = context.select<OnBoardingProvider, int>(
-          (p) => p.totalPages,
+          (value) => value.totalPages,
     );
 
 
     final progress = context.select<OnBoardingProvider, double>(
-          (p) => p.progress,
+          (value) => value.progress,
     );
 
     final currentPage = context.select<OnBoardingProvider, OnBoardingData>(
-          (p) => p.currentPage,
+          (value) => value.currentPage,
     );
     return           Container(
       padding: const EdgeInsets.symmetric(

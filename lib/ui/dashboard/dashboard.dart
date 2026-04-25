@@ -6,6 +6,7 @@ import 'package:whats_for_dinner/core/core.dart';
 import 'package:whats_for_dinner/generated/assets.gen.dart';
 import 'package:whats_for_dinner/resources/resources.dart';
 import 'package:whats_for_dinner/ui/calendar/calendar.dart';
+import 'package:whats_for_dinner/ui/grocery/grocery.dart';
 import 'package:whats_for_dinner/ui/home/home.dart';
 import 'package:whats_for_dinner/ui/profile/profile.dart';
 import 'package:whats_for_dinner/ui/recipe/create_recipe/create_recipe.dart';

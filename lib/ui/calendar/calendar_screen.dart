@@ -82,8 +82,8 @@ class CalendarScreen extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                     color: context.colorScheme.onSurface,
                   ),
-                  leftChevronIcon: _StyledChevron(icon: Assets.icons.calendar.icArrowLeft.svg()),
-                  rightChevronIcon: _StyledChevron(icon: Assets.icons.calendar.icArrowRight.svg()),
+                  leftChevronIcon: StyledChevron(icon: Assets.icons.calendar.icArrowLeft.svg()),
+                  rightChevronIcon: StyledChevron(icon: Assets.icons.calendar.icArrowRight.svg()),
                   leftChevronMargin: EdgeInsets.zero,
                   rightChevronMargin: EdgeInsets.zero,
                   leftChevronPadding: EdgeInsets.symmetric(
@@ -244,8 +244,8 @@ class CalendarScreen extends StatelessWidget {
 
 
 
-class _StyledChevron extends StatelessWidget {
-  const _StyledChevron({
+class StyledChevron extends StatelessWidget {
+  const StyledChevron({super.key,
     required this.icon,
   });
 
@@ -368,6 +368,7 @@ class _DayCell extends StatelessWidget {
 
 
 
+
 class _EmptyView extends StatelessWidget {
   const _EmptyView();
 
@@ -416,7 +417,7 @@ class _EmptyView extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.add, color: Colors.white, size: 18),
+                   Icon(Icons.add, color: context.colorScheme.onPrimary, size: 18),
                   const Gap(Spacing.xSmall),
                   Text(
                     "Add meal for this date",

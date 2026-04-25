@@ -27,6 +27,9 @@ class $AssetsIconsGen {
   /// Directory path: assets/icons/dashboard
   $AssetsIconsDashboardGen get dashboard => const $AssetsIconsDashboardGen();
 
+  /// Directory path: assets/icons/grocery
+  $AssetsIconsGroceryGen get grocery => const $AssetsIconsGroceryGen();
+
   /// Directory path: assets/icons/home
   $AssetsIconsHomeGen get home => const $AssetsIconsHomeGen();
 
@@ -47,6 +50,9 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// Directory path: assets/images/grocery
+  $AssetsImagesGroceryGen get grocery => const $AssetsImagesGroceryGen();
+
   /// Directory path: assets/images/onboard
   $AssetsImagesOnboardGen get onboard => const $AssetsImagesOnboardGen();
 
@@ -57,12 +63,16 @@ class $AssetsImagesGen {
 class $AssetsJsonGen {
   const $AssetsJsonGen();
 
+  /// File path: assets/json/item_purchased.json
+  LottieGenImage get itemPurchased =>
+      const LottieGenImage('assets/json/item_purchased.json');
+
   /// File path: assets/json/spalsh_screen_loader.json
   LottieGenImage get spalshScreenLoader =>
       const LottieGenImage('assets/json/spalsh_screen_loader.json');
 
   /// List of all assets
-  List<LottieGenImage> get values => [spalshScreenLoader];
+  List<LottieGenImage> get values => [itemPurchased, spalshScreenLoader];
 }
 
 class $AssetsIconsAuthGen {
@@ -177,6 +187,53 @@ class $AssetsIconsDashboardGen {
     icProfiel,
     icProfile,
     icProfileSelected,
+  ];
+}
+
+class $AssetsIconsGroceryGen {
+  const $AssetsIconsGroceryGen();
+
+  /// File path: assets/icons/grocery/ic_add.svg
+  SvgGenImage get icAdd => const SvgGenImage('assets/icons/grocery/ic_add.svg');
+
+  /// File path: assets/icons/grocery/ic_calendar.svg
+  SvgGenImage get icCalendar =>
+      const SvgGenImage('assets/icons/grocery/ic_calendar.svg');
+
+  /// File path: assets/icons/grocery/ic_check.svg
+  SvgGenImage get icCheck =>
+      const SvgGenImage('assets/icons/grocery/ic_check.svg');
+
+  /// File path: assets/icons/grocery/ic_edit.svg
+  SvgGenImage get icEdit =>
+      const SvgGenImage('assets/icons/grocery/ic_edit.svg');
+
+  /// File path: assets/icons/grocery/ic_item.svg
+  SvgGenImage get icItem =>
+      const SvgGenImage('assets/icons/grocery/ic_item.svg');
+
+  /// File path: assets/icons/grocery/ic_item_purchased.svg
+  SvgGenImage get icItemPurchased =>
+      const SvgGenImage('assets/icons/grocery/ic_item_purchased.svg');
+
+  /// File path: assets/icons/grocery/ic_people.svg
+  SvgGenImage get icPeople =>
+      const SvgGenImage('assets/icons/grocery/ic_people.svg');
+
+  /// File path: assets/icons/grocery/ic_total_items.svg
+  SvgGenImage get icTotalItems =>
+      const SvgGenImage('assets/icons/grocery/ic_total_items.svg');
+
+  /// List of all assets
+  List<SvgGenImage> get values => [
+    icAdd,
+    icCalendar,
+    icCheck,
+    icEdit,
+    icItem,
+    icItemPurchased,
+    icPeople,
+    icTotalItems,
   ];
 }
 
@@ -322,6 +379,17 @@ class $AssetsIconsRecipeGen {
     icQuantity,
     icUpload,
   ];
+}
+
+class $AssetsImagesGroceryGen {
+  const $AssetsImagesGroceryGen();
+
+  /// File path: assets/images/grocery/grocery_bg.png
+  AssetGenImage get groceryBg =>
+      const AssetGenImage('assets/images/grocery/grocery_bg.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [groceryBg];
 }
 
 class $AssetsImagesOnboardGen {

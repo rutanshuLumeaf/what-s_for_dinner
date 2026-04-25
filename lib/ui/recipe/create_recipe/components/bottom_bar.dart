@@ -14,7 +14,9 @@ class _BottomBar extends StatelessWidget {
         children: [
           Expanded(
             child: FilledButton(
-              onPressed: () {},
+              onPressed: () {
+                context.navigator.pop();
+              },
               style: FilledButton.styleFrom(
                 backgroundColor: context.colorScheme.surfaceContainerLow,
               ),

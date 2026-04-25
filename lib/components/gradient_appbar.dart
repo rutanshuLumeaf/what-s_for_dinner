@@ -1,7 +1,6 @@
 part of 'components.dart';
 
-class GradientAppBar extends StatelessWidget
-    implements PreferredSizeWidget {
+class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? title;
   final Widget? titleWidget;
   final TextStyle? titleStyle;
@@ -21,22 +20,22 @@ class GradientAppBar extends StatelessWidget
     this.onBackTap,
     this.titleStyle,
     this.titleSpacing,
-    this.height, this.showDivider = false,
+    this.height,
+    this.showDivider = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final showDivider = this.showDivider ?? false;
+
     return AppBar(
       backgroundColor: Colors.transparent,
       elevation: 0,
+      scrolledUnderElevation: 0, //stops color change on scroll
       automaticallyImplyLeading: false,
       centerTitle: centerTitle ?? true,
-
       toolbarHeight: height ?? kToolbarHeight,
-
       titleSpacing: titleSpacing,
-
       leading: (showBack ?? false || context.navigator.canPop())
           ? Padding(
         padding: const EdgeInsets.only(left: Spacing.small),
@@ -66,22 +65,31 @@ class GradientAppBar extends StatelessWidget
         ),
       )
           : null,
-      bottom:
-          showDivider ?
-      PreferredSize(preferredSize: preferredSize, child:  Divider()) : null,
       title: titleWidget ??
           Text(
-            title!,
-            style: titleStyle ?? context.textTheme.bodyLarge!.copyWith(
-              color: context.colorScheme.onSurface,
-              fontWeight: FontWeight.w500
-            ),
+            title ?? "",
+            style: titleStyle ??
+                context.textTheme.bodyLarge!.copyWith(
+                  color: context.colorScheme.onSurface,
+                  fontWeight: FontWeight.w500,
+                ),
           ),
+      bottom: showDivider
+          ? PreferredSize(
+        preferredSize: const Size.fromHeight(1),
+        child: Divider(
+          height: 1,
+          thickness: 1,
+          color: context.colorScheme.outline,
+        ),
+      )
+          : null,
     );
   }
 
   @override
   Size get preferredSize {
-    return Size.fromHeight(height ?? kToolbarHeight);
+    final dividerHeight = (showDivider ?? false) ? 1.0 : 0.0;
+    return Size.fromHeight((height ?? kToolbarHeight) + dividerHeight);
   }
 }

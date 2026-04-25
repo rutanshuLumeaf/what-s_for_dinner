@@ -25,6 +25,7 @@ class DashboardScreen extends StatelessWidget {
         DashboardTab.home => HomeScreen.builder(context),
         DashboardTab.calendar => CalendarScreen.builder(context),
         DashboardTab.profile => ProfileScreen.builder(context),
+        DashboardTab.grocery => GroceryListScreen.builder(context),
         _ => const SizedBox(),
       },
     );

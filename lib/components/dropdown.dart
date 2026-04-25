@@ -11,7 +11,9 @@ class AppDropdownField<T> extends StatelessWidget {
     this.barrierDismissible = true,
     this.selectedValue,
     this.validator,
-    this.dropdownTextColor, //  NEW
+    this.dropdownTextColor,
+
+    this.hintStyle,
   });
 
   final String labelText;
@@ -22,8 +24,9 @@ class AppDropdownField<T> extends StatelessWidget {
   final bool barrierDismissible;
   final T? selectedValue;
   final String? Function(T?)? validator;
-
   final Color? dropdownTextColor;
+
+  final TextStyle? hintStyle;
 
   @override
   Widget build(BuildContext context) {
@@ -46,13 +49,16 @@ class AppDropdownField<T> extends StatelessWidget {
             isExpanded: true,
             barrierColor: context.colorScheme.shadow.withColorOpacity(0.5),
             validator: validator,
+
             hint: Text(
-              hintText,
-              style: context.textTheme.bodySmall?.copyWith(
-                color: context.colorScheme.onSurfaceVariant,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
+                  hintText,
+                  style: hintStyle ??
+                      context.textTheme.bodySmall?.copyWith(
+                        color: context.colorScheme.surfaceTint,
+                        fontWeight: FontWeight.w400,
+                      ),
+                ),
+
             decoration: const InputDecoration(
               border: InputBorder.none,
               isDense: true,
@@ -87,7 +93,7 @@ class AppDropdownField<T> extends StatelessWidget {
                   style: context.textTheme.bodyMedium?.copyWith(
                     color: isSelected
                         ? context.colorScheme.primary
-                        : effectiveDropdownTextColor, // UPDATED
+                        : effectiveDropdownTextColor,
                     fontWeight: FontWeight.w500,
                   ),
                 ),

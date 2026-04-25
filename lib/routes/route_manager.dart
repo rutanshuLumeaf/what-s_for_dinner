@@ -62,6 +62,21 @@ class AppRoutes {
       case RecipePreviewScreen.routeName:
         builder = RecipePreviewScreen.builder;
         break;
+      case GroceryListScreen.routeName:
+        builder = GroceryListScreen.builder;
+        break;
+      case GroceryListDetailScreen.routeName:
+        builder = GroceryListDetailScreen.builder;
+        break;
+      case SelectDateScreen.routeName:
+        builder = SelectDateScreen.builder;
+        break;
+      case GenerateGroceryListScreen.routeName:
+        builder = GenerateGroceryListScreen.builder;
+        break;
+      case AddItemScreen.routeName:
+        builder = AddItemScreen.builder;
+        break;
 
       default:
         return null;

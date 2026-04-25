@@ -69,7 +69,7 @@ class _TodayRecipe extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final recipes = context.select<HomeProvider, List<Recipe>>(
-          (provider) => provider.recipes,
+          (value) => value.recipes,
     );
 
     return Column(

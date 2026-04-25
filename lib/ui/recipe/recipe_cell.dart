@@ -17,7 +17,10 @@ class RecipeCell extends StatelessWidget {
           child: Container(
             padding:
                 const EdgeInsets.symmetric(horizontal: Spacing.small) +
-                const EdgeInsets.only(top: Spacing.small, bottom: Spacing.medium),
+                const EdgeInsets.only(
+                  top: Spacing.small,
+                  bottom: Spacing.medium,
+                ),
             decoration: BoxDecoration(
               color: context.colorScheme.surfaceContainer,
               borderRadius: ShapeBorderRadius.normal,
@@ -209,12 +212,17 @@ class _RecipeOptionsMenu extends StatelessWidget {
           isDelete: true,
           onTap: () {
             context.navigator.pop();
-            showModalBottomSheet(
-              context: context,
-              backgroundColor: Colors.transparent,
-              isScrollControlled: true,
-              builder: (context) =>
-                  SizedBox(width: context.width, child: const _DeleteRecipe()),
+            CommonBottomSheet.show(
+              context,
+              icon: Assets.icons.home.icDelete.svg(height: 34),
+              title: "Remove Recipe",
+              description: "Are you sure you want to delete this recipe?",
+              cancelLabel: "Cancel",
+              confirmLabel: "Yes, Delete",
+              onConfirm: () {
+                context.navigator.pop();
+              },
+              isDelete: true,
             );
           },
         ),
@@ -222,122 +230,6 @@ class _RecipeOptionsMenu extends StatelessWidget {
     );
   }
 }
-
-class _DeleteRecipe extends StatelessWidget {
-  const _DeleteRecipe();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin:
-          EdgeInsets.all(Spacing.small) +
-          EdgeInsets.only(bottom: context.padding.bottom),
-      decoration: BoxDecoration(
-        color: context.colorScheme.surfaceContainer,
-        borderRadius: ShapeBorderRadius.xLarge,
-        boxShadow: [
-          BoxShadow(
-            color: context.colorScheme.shadow.withColorOpacity(0.12),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Padding(
-        padding:
-            const EdgeInsets.symmetric(horizontal: Spacing.normal) +
-            EdgeInsets.only(top: Spacing.small, bottom: Spacing.normal),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              height: 4,
-              width: 60,
-              decoration: BoxDecoration(
-                color: context.colorScheme.surfaceContainerLow,
-                borderRadius: ShapeBorderRadius.large,
-              ),
-            ),
-            Gap(Spacing.xLarge),
-            Container(
-              padding: EdgeInsets.all(Spacing.large),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: context.colorScheme.errorContainer,
-              ),
-              child: Assets.icons.home.icDelete.svg(height: 34),
-            ),
-            Gap(Spacing.normal),
-            Text(
-              "Remove Recipe",
-              style: context.textTheme.headlineSmall?.copyWith(
-                color: context.colorScheme.onSurface,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            Gap(Spacing.small),
-            Text(
-              textAlign: TextAlign.center,
-              "Are you sure you want to delete this recipe?",
-              style: context.textTheme.bodyLarge?.copyWith(
-                color: context.colorScheme.onSurfaceVariant,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            Gap(Spacing.xLarge),
-            Row(
-              children: [
-                Expanded(
-                  child: SizedBox(
-                    height: 44,
-                    child: FilledButton(
-                      onPressed: () {
-                        context.navigator.pop();
-                      },
-                      style: FilledButton.styleFrom(
-                        backgroundColor:
-                            context.colorScheme.surfaceContainerLow,
-                      ),
-                      child: Text(
-                        "Cancel",
-                        style: context.textTheme.bodyLarge?.copyWith(
-                          color: context.colorScheme.surfaceTint,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                Gap(Spacing.normal),
-                Expanded(
-                  child: SizedBox(
-                    height: 44,
-                    child: FilledButton(
-                      style: FilledButton.styleFrom(
-                        backgroundColor: context.colorScheme.onErrorContainer,
-                      ),
-                      onPressed: () {
-                        context.navigator.pop();
-                      },
-                      child: Text(
-                        "Yes, Delete",
-                        style: context.textTheme.bodyLarge?.copyWith(
-                          color: context.colorScheme.errorContainer,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 
 class _RecipeCellItemDetails extends StatelessWidget {
   final Widget icon;

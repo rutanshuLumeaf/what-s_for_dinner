@@ -17,7 +17,11 @@ abstract interface class AppGradients {
   static const Gradient ingredientActiveBorderGradient = LinearGradient(colors: [
     Color(0XFF8FD7AF),
     Color(0XFFBFE8D0),
-  ]);
+  ],
+  );
+
+
+
 
   static const Gradient ingredientBorderGradient = LinearGradient(colors: [
     Color(0xFFF5F7FA),

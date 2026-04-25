@@ -134,7 +134,13 @@ class AppInputField extends StatelessWidget {
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
             errorStyle: errorStyle,
-            prefixIcon: prefixIcon,
+            prefixIcon: Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: Spacing.medium,
+              )+EdgeInsets.only(left: Spacing.medium,right: Spacing.xSmall),
+              child: prefixIcon,
+            ),
+            prefixIconConstraints: BoxConstraints(maxWidth: 40),
             suffixIcon: Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: Spacing.normal,
