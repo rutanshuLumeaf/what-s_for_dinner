@@ -33,7 +33,7 @@ class PopUpOptionsMenu extends StatelessWidget {
 
 
 class PopUpMenuItem extends StatelessWidget {
-  final Widget icon;
+  final String icon;
   final String title;
   final bool isDelete;
   final VoidCallback onTap;
@@ -49,7 +49,10 @@ class PopUpMenuItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CommonButton.material(
-      onTap: onTap,
+      onTap:() {
+        context.navigator.pop();
+        onTap.call();
+      },
       child: Padding(
         padding:
         const EdgeInsets.symmetric(vertical: Spacing.small) +
@@ -60,7 +63,7 @@ class PopUpMenuItem extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              icon,
+              SvgPicture.asset(icon),
               const Gap(Spacing.xSmall),
               Text(
                 title,

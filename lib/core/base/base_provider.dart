@@ -8,6 +8,9 @@ abstract base class BaseProvider extends ChangeNotifier {
     initState();
   }
 
+  Preference preference = Preference();
+
   void initState() {}
+
 }
 

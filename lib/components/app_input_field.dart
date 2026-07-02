@@ -82,7 +82,6 @@ class AppInputField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
 
 
 
@@ -94,13 +93,13 @@ class AppInputField extends StatelessWidget {
             labelText!,
             style:
                 labelStyle ??
-                theme.textTheme.bodyMedium?.copyWith(
+                context.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w600,
                   color: context.colorScheme.onSurface,
                 ),
           ),
-        ],
         Gap(Spacing.small),
+        ],
         TextFormField(
           controller: controller,
           keyboardType: keyboardType,
@@ -116,7 +115,7 @@ class AppInputField extends StatelessWidget {
           onFieldSubmitted: onFieldSubmitted,
           validator: validator,
           onTap: onTap,
-          style: textStyle ?? theme.textTheme.bodyMedium,
+          style: textStyle ?? context.textTheme.bodyMedium,
           decoration: InputDecoration(
             hintText: hintText,
             errorText: errorText,
@@ -124,14 +123,14 @@ class AppInputField extends StatelessWidget {
             isDense: isDense,
             hintStyle:
                 hintStyle ??
-                theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.surfaceTint,
+                context.textTheme.bodySmall?.copyWith(
+                  color: context.colorScheme.surfaceTint,
                   fontWeight: FontWeight.w400,
                 ),
             labelStyle:
                 labelStyle ??
-                theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+                context.textTheme.bodyMedium?.copyWith(
+                  color: context.colorScheme.onSurfaceVariant,
                 ),
             errorStyle: errorStyle,
             prefixIcon: Padding(

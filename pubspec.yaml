@@ -70,6 +70,7 @@ flutter:
     - assets/images/splash/
     - assets/images/grocery/
     - assets/images/onboard/
+    - assets/images/profile/
     - assets/icons/
     - assets/icons/onboard/
     - assets/icons/auth/
@@ -78,6 +79,7 @@ flutter:
     - assets/icons/calendar/
     - assets/icons/recipe/
     - assets/icons/grocery/
+    - assets/icons/profile/
 
   fonts:
     - family: SF-Pro

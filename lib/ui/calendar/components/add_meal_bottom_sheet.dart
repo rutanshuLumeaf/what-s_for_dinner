@@ -1,23 +1,22 @@
 part of '../calendar.dart';
 
-class AddMealBottomSheet extends StatelessWidget {
-  final List<Recipe> recipes;
+class _AddMealBottomSheet extends StatelessWidget {
+  final List<RecipeModel> recipes;
 
-  const AddMealBottomSheet({
-    super.key,
+  const _AddMealBottomSheet({
     required this.recipes,
   });
 
   static Future<T?> show<T>(
       BuildContext context, {
-        required List<Recipe> recipes,
+        required List<RecipeModel> recipes,
       }) {
     return showModalBottomSheet<T>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,
-      builder: (context) => AddMealBottomSheet(recipes: recipes),
+      builder: (context) => _AddMealBottomSheet(recipes: recipes),
     );
   }
 
@@ -110,7 +109,7 @@ class AddMealBottomSheet extends StatelessWidget {
               itemBuilder: (context, index) {
                 return RecipeCell(
                   isMealPlan: true,
-                  recipe: recipes[index],
+                  recipeModel: recipes[index],
                 );
               },
             ),

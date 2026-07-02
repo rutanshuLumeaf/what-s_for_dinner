@@ -22,10 +22,10 @@ class AddIngredientScreen extends StatelessWidget {
     final isEditing = context.args != null;
 
     final units = context.select<AddIngredientProvider, List<IngredientUnit>>(
-          (p) => p.units,
+          (value) => value.units,
     );
     final selectedUnit = context.select<AddIngredientProvider, IngredientUnit?>(
-          (p) => p.selectedUnit,
+          (value) => value.selectedUnit,
     );
 
     return GradientScaffold(
@@ -47,7 +47,7 @@ class AddIngredientScreen extends StatelessWidget {
                 hintText: "Enter ingredient name",
                 hintStyle: context.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w400,
-                  color: context.colorScheme.onSurfaceVariant,
+                  color: context.colorScheme.surfaceTint,
                 ),
                 controller: provider.ingredientNameController,
                 textInputAction: TextInputAction.next,
@@ -68,7 +68,7 @@ class AddIngredientScreen extends StatelessWidget {
                       hintText: "Enter amount",
                       hintStyle: context.textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w400,
-                        color: context.colorScheme.onSurfaceVariant,
+                        color: context.colorScheme.surfaceTint,
                       ),
                       keyboardType: TextInputType.number,
                       textInputAction: TextInputAction.next,
@@ -86,10 +86,6 @@ class AddIngredientScreen extends StatelessWidget {
                     child: AppDropdownField<IngredientUnit>(
                       labelText: "Unit",
                       hintText: "Select a unit",
-                      hintStyle: context.textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w400,
-                        color: context.colorScheme.onSurfaceVariant,
-                      ),
                       selectedValue: selectedUnit,
                       dropdownTextColor: context.colorScheme.onSurfaceVariant,
                       valueListenable: ValueNotifier(selectedUnit),
@@ -119,7 +115,7 @@ class AddIngredientScreen extends StatelessWidget {
                 hintText: "Enter notes",
                 hintStyle: context.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w400,
-                  color: context.colorScheme.onSurfaceVariant,
+                  color: context.colorScheme.surfaceTint,
                 ),
                 textInputAction: TextInputAction.done,
                 controller: provider.notesController,
@@ -173,7 +169,7 @@ class _AddIngredientBottomBar extends StatelessWidget {
               child: Text(
                 "Save",
                 style: context.textTheme.bodyLarge?.copyWith(
-                  color: context.colorScheme.onPrimary,
+                  color: context.colorScheme.secondary,
                   fontWeight: FontWeight.w600,
                 ),
               ),

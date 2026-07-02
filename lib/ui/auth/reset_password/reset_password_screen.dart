@@ -16,18 +16,18 @@ class ResetPasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.read<ResetPasswordProvider>();
     final obscure = context.select<ResetPasswordProvider, bool>(
-      (value) => value._isPasswordObscure,
+      (value) => value.isPasswordObscure,
     );
     final confirmObscure = context.select<ResetPasswordProvider, bool>(
-      (value) => value._isConfirmPasswordObscure,
+      (value) => value.isConfirmPasswordObscure,
     );
 
     return GradientScaffold(
       appBar: GradientAppBar(title: "Reset password"),
       bottomNavigationBar: PrimaryButton(
         margin:
-            const EdgeInsets.symmetric(horizontal: Spacing.normal) +
-            EdgeInsets.only(bottom: 48),
+            const EdgeInsets.symmetric(horizontal: Spacing.normal,vertical: Spacing.medium) +
+            EdgeInsets.only(bottom: context.padding.bottom + Spacing.large),
         child: Text(
           "Save Changes",
           style: context.textTheme.bodyLarge?.copyWith(
@@ -36,16 +36,15 @@ class ResetPasswordScreen extends StatelessWidget {
           ),
         ),
         onTap: () {
-          provider._validateForm();
+          provider.onSaveChanges();
         },
       ),
-      body: SingleChildScrollView(
+      body: Padding(
         padding:
             const EdgeInsets.symmetric(
               horizontal: Spacing.normal,
               vertical: Spacing.medium,
-            ) +
-            EdgeInsets.only(bottom: Spacing.xxxLarge),
+            ) ,
         child: Form(
           key: provider.formKey,
           child: Column(
@@ -68,7 +67,7 @@ class ResetPasswordScreen extends StatelessWidget {
               ),
               Gap(Spacing.xLarge),
               PasswordField(
-                passController: provider.passwordController,
+                controller: provider.passwordController,
                 labelText: "New Password",
                 hintText: "Enter your new password",
                 isObscure: obscure,
@@ -77,7 +76,7 @@ class ResetPasswordScreen extends StatelessWidget {
               ),
               Gap(Spacing.normal),
               PasswordField(
-                passController: provider.confirmPasswordController,
+                controller: provider.confirmPasswordController,
                 matchController: provider.passwordController,
                 labelText: "Confirm Password",
                 hintText: "Enter your Confirm Password",

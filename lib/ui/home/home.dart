@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:provider/provider.dart';
 import 'package:whats_for_dinner/components/components.dart';
@@ -13,4 +14,7 @@ import 'package:whats_for_dinner/utils/network_image_builder.dart';
 
 part 'home_screen.dart';
 part 'components/empty_view.dart';
+part 'components/today_recipe.dart';
+part 'components/carousel_image.dart';
+part 'components/home_app_bar.dart';
 part 'home_provider.dart';

@@ -40,6 +40,9 @@ class $AssetsIconsGen {
   /// Directory path: assets/icons/onboard
   $AssetsIconsOnboardGen get onboard => const $AssetsIconsOnboardGen();
 
+  /// Directory path: assets/icons/profile
+  $AssetsIconsProfileGen get profile => const $AssetsIconsProfileGen();
+
   /// Directory path: assets/icons/recipe
   $AssetsIconsRecipeGen get recipe => const $AssetsIconsRecipeGen();
 
@@ -55,6 +58,9 @@ class $AssetsImagesGen {
 
   /// Directory path: assets/images/onboard
   $AssetsImagesOnboardGen get onboard => const $AssetsImagesOnboardGen();
+
+  /// Directory path: assets/images/profile
+  $AssetsImagesProfileGen get profile => const $AssetsImagesProfileGen();
 
   /// Directory path: assets/images/splash
   $AssetsImagesSplashGen get splash => const $AssetsImagesSplashGen();
@@ -282,10 +288,6 @@ class $AssetsIconsHomeGen {
   SvgGenImage get icReceipeEdit =>
       const SvgGenImage('assets/icons/home/ic_receipe_edit.svg');
 
-  /// File path: assets/icons/home/ic_recipe_cell_options.svg
-  SvgGenImage get icRecipeCellOptions =>
-      const SvgGenImage('assets/icons/home/ic_recipe_cell_options.svg');
-
   /// File path: assets/icons/home/ic_share.svg
   SvgGenImage get icShare =>
       const SvgGenImage('assets/icons/home/ic_share.svg');
@@ -303,7 +305,6 @@ class $AssetsIconsHomeGen {
     icPeople,
     icPeopleBlack,
     icReceipeEdit,
-    icRecipeCellOptions,
     icShare,
   ];
 }
@@ -317,6 +318,21 @@ class $AssetsIconsOnboardGen {
 
   /// List of all assets
   List<SvgGenImage> get values => [icArrowRight];
+}
+
+class $AssetsIconsProfileGen {
+  const $AssetsIconsProfileGen();
+
+  /// File path: assets/icons/profile/ic_grocery.svg
+  SvgGenImage get icGrocery =>
+      const SvgGenImage('assets/icons/profile/ic_grocery.svg');
+
+  /// File path: assets/icons/profile/ic_settings.svg
+  SvgGenImage get icSettings =>
+      const SvgGenImage('assets/icons/profile/ic_settings.svg');
+
+  /// List of all assets
+  List<SvgGenImage> get values => [icGrocery, icSettings];
 }
 
 class $AssetsIconsRecipeGen {
@@ -409,6 +425,10 @@ class $AssetsImagesOnboardGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [first, second, third];
+}
+
+class $AssetsImagesProfileGen {
+  const $AssetsImagesProfileGen();
 }
 
 class $AssetsImagesSplashGen {

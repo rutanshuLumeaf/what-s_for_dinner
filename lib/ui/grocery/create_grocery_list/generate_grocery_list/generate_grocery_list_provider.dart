@@ -1,12 +1,52 @@
 part of 'generate_grocery_list.dart';
 
+class GroceryItem {
+  final String id;
+  String name;
+  String quantity;
+  IngredientUnit unit;
+
+  GroceryItem({
+    required this.id,
+    required this.name,
+    required this.quantity,
+    required this.unit,
+  });
+
+  GroceryItem copyWith({
+    String? name,
+    String? quantity,
+    IngredientUnit? unit,
+  }) {
+    return GroceryItem(
+      id: id,
+      name: name ?? this.name,
+      quantity: quantity ?? this.quantity,
+      unit: unit ?? this.unit,
+    );
+  }
+}
 final class GenerateGroceryListProvider extends BaseProvider {
   GenerateGroceryListProvider({
     required super.context,
     required GroceryListArgs? args,
-  }) {
-    _initFromArgs(args);
+  }) : _args = args;
+
+  final GroceryListArgs? _args;
+
+  @override
+  void initState() {
+    _initFromArgs(_args);
   }
+
+  void _initFromArgs(GroceryListArgs? args) {
+    if (args == null) return;
+    selectionTab = args.selectionTab;
+    markedDays = List.of(args.markedDays);
+    periodStart = args.periodStart;
+    periodEnd = args.periodEnd;
+  }
+
 
   final TextEditingController groceryListNameController = TextEditingController();
   final TextEditingController servingSizeController = TextEditingController();
@@ -18,7 +58,11 @@ final class GenerateGroceryListProvider extends BaseProvider {
   DateTime? periodEnd;
 
   bool isGenerated = false;
+  bool showItemsError = false;
 
+
+  final List<GroceryItem> _items = [];
+  List<GroceryItem> get items => List.unmodifiable(_items);
 
   String get singleDateLabel =>
       markedDays.isNotEmpty
@@ -70,19 +114,59 @@ final class GenerateGroceryListProvider extends BaseProvider {
     return grouped;
   }
 
-  void _initFromArgs(GroceryListArgs? args) {
-    if (args == null) return;
-    selectionTab = args.selectionTab;
-    markedDays = List.of(args.markedDays);
-    periodStart = args.periodStart;
-    periodEnd = args.periodEnd;
-  }
-
-  void validateForm() {
+  void onSubmit() {
     if (formKey.currentState!.validate()) {
       isGenerated = true;
       notifyListeners();
     }
+  }
+
+
+  void saveList() {
+    if (_items.isEmpty) {
+      showItemsError = true;
+      notifyListeners();
+      return;
+    }
+    context.showSuccessMessage(title: "Grocery List generated successfully");
+    context.navigator.pushNamedAndRemoveUntil(
+      DashboardScreen.routeName,
+          (route) => false,
+    );
+  }
+
+
+  void addItem(GroceryItem item) {
+    _items.add(item);
+    showItemsError = false;
+    notifyListeners();
+  }
+
+  void updateItem(GroceryItem updated) {
+    final index = _items.indexWhere((e) => e.id == updated.id);
+    if (index != -1) {
+      _items[index] = updated;
+      notifyListeners();
+    }
+  }
+
+  void openAddItemScreen() {
+    context.navigator.pushNamed(
+      AddItemScreen.routeName,
+      arguments: AddItemArgs(
+        onSave: (item) => addItem(item),
+      ),
+    );
+  }
+
+  void openEditItemScreen(GroceryItem item) {
+    context.navigator.pushNamed(
+      AddItemScreen.routeName,
+      arguments: AddItemArgs(
+        existingItem: item,
+        onSave: (updated) => updateItem(updated),
+      ),
+    );
   }
 
   void openSelectedDatesSheet() {

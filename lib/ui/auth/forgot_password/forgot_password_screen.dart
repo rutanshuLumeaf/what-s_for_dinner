@@ -46,8 +46,7 @@ class ForgotPasswordScreen extends StatelessWidget {
               ),
               Gap(Spacing.xLarge),
               EmailField(
-                passController: provider.emailController,
-                labelText: "Email Address ",
+                controller: provider.emailController,
                 hintText: "Enter your registered email",
               ),
             ],
@@ -60,7 +59,7 @@ class ForgotPasswordScreen extends StatelessWidget {
               horizontal: Spacing.normal,
               vertical: Spacing.medium,
             ) +
-            EdgeInsets.only(bottom: Spacing.xxxLarge),
+            EdgeInsets.only(bottom: context.padding.bottom + Spacing.large),
         child: PrimaryButton(
           child: Text(
             "Send Reset Link",
@@ -70,7 +69,7 @@ class ForgotPasswordScreen extends StatelessWidget {
             ),
           ),
           onTap: () {
-            provider._validateForm();
+            provider.onSend();
           },
         ),
       ),

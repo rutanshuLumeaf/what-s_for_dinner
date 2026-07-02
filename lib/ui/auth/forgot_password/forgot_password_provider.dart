@@ -7,7 +7,7 @@ final class ForgotPasswordProvider extends BaseProvider {
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  void _validateForm() {
+  void onSend() {
     if (formKey.currentState!.validate()) {
       context.showSuccessMessage(title: "Reset link sent");
       context.navigator.pushNamed(VerifyOtpScreen.routeName,arguments: emailController.text);

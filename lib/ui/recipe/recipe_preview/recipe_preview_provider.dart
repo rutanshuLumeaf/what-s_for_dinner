@@ -29,14 +29,4 @@ final class RecipePreviewProvider extends BaseProvider {
     IngredientItem(name: 'Chili Flakes', quantity: '¼ tsp'),
   ];
 
-  List<List<String>> get keywordRows {
-    List<List<String>> rows = [];
-    for (int i = 0; i < keywords.length; i += 2) {
-      final row = <String>[];
-      row.add(keywords[i]);
-      if (i + 1 < keywords.length) row.add(keywords[i + 1]);
-      rows.add(row);
-    }
-    return rows;
-  }
 }

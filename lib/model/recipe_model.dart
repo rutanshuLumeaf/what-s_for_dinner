@@ -1,7 +1,7 @@
 
 import 'package:whats_for_dinner/utils/enum.dart';
 
-class Recipe {
+class RecipeModel {
   final String id;
   final String name;
   final RecipeCategory category;
@@ -11,7 +11,7 @@ class Recipe {
   final int minutes;
   final String imageUrl;
 
-  const Recipe({
+  const RecipeModel({
     required this.id,
     required this.name,
     required this.category,

@@ -10,55 +10,41 @@ final class SignUpProvider extends BaseProvider {
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  bool _isObscure = true;
-  bool _isConfirmObscure = true;
-  bool _isAgree = false;
+  bool isPasswordObscure = true;
+  bool isConfirmPasswordObscure = true;
+  bool isTermsAndPrivacyChecked = false;
 
-  bool isPasswordValid(String password) {
-    final hasMinLength = password.length >= 8;
-    final hasUppercase = RegExp(r'[A-Z]').hasMatch(password);
-    final hasNumber = RegExp(r'[0-9]').hasMatch(password);
-    final hasSpecialChar =
-    RegExp(r'[!@#\$%^&*(),.?":{}|<>_\-\\/]').hasMatch(password);
-
-    return hasMinLength && hasUppercase && hasNumber && hasSpecialChar;
-  }
-
-  void toggleAgree() {
-    _isAgree = !_isAgree;
+  void toggleTermsAndPrivacy() {
+    isTermsAndPrivacyChecked = !isTermsAndPrivacyChecked;
     notifyListeners();
   }
 
-  void toggleObscure() {
-    _isObscure = !_isObscure;
+  void togglePasswordObscure() {
+    isPasswordObscure = !isPasswordObscure;
     notifyListeners();
   }
 
-  void toggleConfirmObscure() {
-    _isConfirmObscure = !_isConfirmObscure;
+  void toggleConfirmPasswordObscure() {
+    isConfirmPasswordObscure = !isConfirmPasswordObscure;
     notifyListeners();
   }
 
-  bool validateAndSubmit() {
-    final isValidForm = formKey.currentState!.validate();
-    if (!isValidForm) return false;
+  void onCreateAccount() {
+    final isValidForm = formKey.currentState?.validate() ?? false ;
+    if (!isValidForm) return;
 
 
 
-    if (!_isAgree) {
+    if (!isTermsAndPrivacyChecked) {
       context.showErrorMessage(title: "Please accept Terms & Privacy Policy");
-      return false;
+      return;
     }
 
-    _createAccount();
-    return true;
+    preference.isLogin = true;
+    context.navigator.pushNamedAndRemoveUntil(DashboardScreen.routeName,(route) => false,);
+    return;
   }
 
-  void _createAccount() {
-    context.showSuccessMessage(title: "account created");
-    Preference().isLogin = true;
-    context.navigator.pushNamed(DashboardScreen.routeName);
-  }
 
   @override
   void dispose() {

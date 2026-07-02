@@ -7,13 +7,20 @@ final class SignInProvider extends BaseProvider {
   final TextEditingController emailController = TextEditingController();
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  bool isObscure = true;
 
-  void _signIn() {
-    if (formKey.currentState!.validate()) {
-      Preference().isLogin = true;
-      context.navigator.pushNamed(DashboardScreen.routeName);
+  void signIn() {
+    if (formKey.currentState?.validate() ?? false) {
+      preference.isLogin = true;
+      context.navigator.pushNamedAndRemoveUntil(DashboardScreen.routeName, (route) => false);
     }
   }
+
+  void toggleObscure() {
+    isObscure = !isObscure;
+    notifyListeners();
+  }
+
 
   @override
   void dispose() {
@@ -21,13 +28,4 @@ final class SignInProvider extends BaseProvider {
     emailController.dispose();
     super.dispose();
   }
-
-  bool _isObscure = true;
-
-
-  void toggleObscure() {
-    _isObscure = !_isObscure;
-    notifyListeners();
-  }
-
 }

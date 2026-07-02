@@ -3,8 +3,8 @@ part of 'home.dart';
 final class HomeProvider extends BaseProvider {
   HomeProvider({required super.context});
 
-  final List<Recipe> recipes = [
-    Recipe(
+  final List<RecipeModel> recipes = [
+    RecipeModel(
       id: '1',
       name: 'Avocado Toast with Eggs',
       category: RecipeCategory.breakfast,
@@ -14,7 +14,7 @@ final class HomeProvider extends BaseProvider {
       minutes: 15,
       imageUrl: 'https://res.cloudinary.com/dzz94crx8/image/upload/v1776428624/What%27s%20for%20dinner/food.png',
     ),
-    Recipe(
+    RecipeModel(
       id: '2',
       name: 'BBQ Chicken Pizza',
       category: RecipeCategory.lunch,
@@ -24,7 +24,7 @@ final class HomeProvider extends BaseProvider {
       minutes: 35,
       imageUrl: 'https://res.cloudinary.com/dzz94crx8/image/upload/v1776417162/What%27s%20for%20dinner/pizza.jpg',
     ),
-    Recipe(
+    RecipeModel(
       id: '3',
       name: 'Grilled Salmon Bowl',
       category: RecipeCategory.dinner,
@@ -34,7 +34,7 @@ final class HomeProvider extends BaseProvider {
       minutes: 25,
       imageUrl: 'https://res.cloudinary.com/dzz94crx8/image/upload/v1776428624/What%27s%20for%20dinner/food.png',
     ),
-    Recipe(
+    RecipeModel(
       id: '4',
       name: 'Greek Yogurt Parfait',
       category: RecipeCategory.breakfast,
@@ -44,7 +44,7 @@ final class HomeProvider extends BaseProvider {
       minutes: 10,
       imageUrl: 'https://res.cloudinary.com/dzz94crx8/image/upload/v1776428624/What%27s%20for%20dinner/food.png',
     ),
-    Recipe(
+    RecipeModel(
       id: '5',
       name: 'Spaghetti Bolognese',
       category: RecipeCategory.dinner,
@@ -54,7 +54,7 @@ final class HomeProvider extends BaseProvider {
       minutes: 45,
       imageUrl: 'https://res.cloudinary.com/dzz94crx8/image/upload/v1776428624/What%27s%20for%20dinner/food.png',
     ),
-    Recipe(
+    RecipeModel(
       id: '6',
       name: 'Caesar Salad',
       category: RecipeCategory.lunch,

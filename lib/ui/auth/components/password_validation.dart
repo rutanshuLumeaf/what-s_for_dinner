@@ -17,7 +17,7 @@ class PasswordValidations extends StatefulWidget {
 }
 
 class _PasswordValidationsState extends State<PasswordValidations> {
-  final ValueNotifier<int> length = ValueNotifier(0);
+  final ValueNotifier<bool> length = ValueNotifier(false);
   final ValueNotifier<bool> hasUppercase = ValueNotifier(false);
   final ValueNotifier<bool> hasNumber = ValueNotifier(false);
   final ValueNotifier<bool> hasSpecialChar = ValueNotifier(false);
@@ -26,14 +26,14 @@ class _PasswordValidationsState extends State<PasswordValidations> {
   void initState() {
     super.initState();
 
-    widget.controller.addListener(_validate);
-    _validate(); // initial run
+    widget.controller.addListener(() => _validate(widget.controller.text),);
+    _validate(widget.controller.text);
   }
 
-  void _validate() {
+  void _validate(String text) {
     final text = widget.controller.text;
 
-    length.value = text.length;
+    length.value = text.length >= 8;
     hasUppercase.value = text.contains(RegExp(r'[A-Z]'));
     hasNumber.value = text.contains(RegExp(r'[0-9]'));
 
@@ -41,17 +41,6 @@ class _PasswordValidationsState extends State<PasswordValidations> {
         text.contains(RegExp(r'[!@#\$%^&*(),.?":{}|<>_\-\\/]'));
   }
 
-  @override
-  void dispose() {
-    widget.controller.removeListener(_validate);
-
-    length.dispose();
-    hasUppercase.dispose();
-    hasNumber.dispose();
-    hasSpecialChar.dispose();
-
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,48 +48,33 @@ class _PasswordValidationsState extends State<PasswordValidations> {
       spacing: Spacing.xSmall,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ValueListenableBuilder<int>(
-          valueListenable: length,
-          builder: (context, value, _) {
-            return _PasswordValidation(
+
+
+        _PasswordValidation(
               text: "At least 8 characters",
-              isVerified: value >= 8,
-            );
-          },
+          valueNotifier: length,
+
         ),
 
 
-        ValueListenableBuilder<bool>(
-          valueListenable: hasUppercase,
-          builder: (context, value, _) {
-            return _PasswordValidation(
+        _PasswordValidation(
               text: "One uppercase letter",
-              isVerified: value,
-            );
-          },
+          valueNotifier: hasUppercase,
         ),
 
 
-        ValueListenableBuilder<bool>(
-          valueListenable: hasNumber,
-          builder: (context, value, _) {
-            return _PasswordValidation(
-              text: "One number",
-              isVerified: value,
-            );
-          },
+        _PasswordValidation(
+          text: "One number",
+          valueNotifier: hasNumber,
         ),
 
 
-        ValueListenableBuilder<bool>(
-          valueListenable: hasSpecialChar,
-          builder: (context, value, _) {
-            return _PasswordValidation(
+        _PasswordValidation(
               text: "One special character",
-              isVerified: value,
-            );
-          },
+          valueNotifier: hasSpecialChar,
+
         ),
+
       ],
     );
   }
@@ -108,38 +82,43 @@ class _PasswordValidationsState extends State<PasswordValidations> {
 
 class _PasswordValidation extends StatelessWidget {
   final String text;
-  final bool isVerified;
-
+  final ValueNotifier<bool> valueNotifier;
   const _PasswordValidation({
     required this.text,
-    required this.isVerified,
+    required this.valueNotifier,
   });
 
   @override
   Widget build(BuildContext context) {
-    final color = isVerified
-        ? context.colorScheme.primary
-        : context.colorScheme.surfaceTint;
 
-    final icon = isVerified
-        ? Assets.icons.auth.icPassCheck.svg()
-        : Assets.icons.auth.icPassWrong.svg();
 
-    return Padding(
-      padding: const EdgeInsets.only(bottom: Spacing.xSmall),
-      child: Row(
-        children: [
-          icon,
-          const Gap(Spacing.small),
-          Text(
-            text,
-            style: context.textTheme.bodyMedium?.copyWith(
-              color: color,
-              fontWeight: FontWeight.w500,
-            ),
+
+    return ValueListenableBuilder(
+      valueListenable: valueNotifier,
+      builder: (context, value, child) {
+        final color = value
+            ? context.colorScheme.primary
+            : context.colorScheme.surfaceTint;
+        return Padding(
+          padding: const EdgeInsets.only(bottom: Spacing.xSmall),
+          child: Row(
+            children: [
+              switch(value) {
+                true => Assets.icons.auth.icPassCheck.svg(),
+                false => Assets.icons.auth.icPassWrong.svg(),
+              },
+              Gap(Spacing.small),
+              Text(
+                text,
+                style: context.textTheme.bodyMedium?.copyWith(
+                  color: color,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

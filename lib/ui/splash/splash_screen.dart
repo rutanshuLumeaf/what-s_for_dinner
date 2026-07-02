@@ -14,7 +14,7 @@ class SplashScreen extends StatelessWidget {
 
   void _navigate(BuildContext context) {
     Future.delayed(2.seconds, () {
-      context.navigator.pushNamed(OnBoardingScreen.routeName);
+      context.navigator.pushNamedAndRemoveUntil(OnBoardingScreen.routeName,(route) => false,);
     });
   }
 

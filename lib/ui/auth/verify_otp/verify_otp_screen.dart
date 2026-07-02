@@ -4,7 +4,7 @@ class VerifyOtpScreen extends StatelessWidget {
   static const String routeName = '/verify_otp';
 
   static Widget builder(BuildContext context) {
-    final email = context.args as String;
+    final email = context.args;
 
     return ChangeNotifierProvider<VerifyOtpProvider>(
       create: (context) => VerifyOtpProvider(context: context, email: email),
@@ -27,7 +27,7 @@ class VerifyOtpScreen extends StatelessWidget {
               horizontal: Spacing.normal,
               vertical: Spacing.medium,
             ) +
-            EdgeInsets.only(bottom: Spacing.xxxLarge),
+            EdgeInsets.only(bottom: context.padding.bottom + Spacing.large),
         child: PrimaryButton(
           child: Text(
             "Verify Code",
@@ -37,7 +37,7 @@ class VerifyOtpScreen extends StatelessWidget {
             ),
           ),
           onTap: () {
-            provider._validateForm();
+            provider.onVerifyOtp();
           },
         ),
       ),
@@ -52,13 +52,11 @@ class _Body extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.read<VerifyOtpProvider>();
 
-    final seconds = context.select<VerifyOtpProvider, int>(
+    final secondsRemaining = context.select<VerifyOtpProvider, int>(
       (value) => value.secondsRemaining,
     );
 
-    final canResend = context.select<VerifyOtpProvider, bool>(
-      (value) => value.canResend(),
-    );
+    final canResend = secondsRemaining == 0;
 
     return Padding(
       padding:
@@ -157,13 +155,13 @@ class _Body extends StatelessWidget {
                         "Resend Code",
                         style: context.textTheme.bodyLarge?.copyWith(
                           color: context.colorScheme.onSurface,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                           decoration: TextDecoration.underline,
                         ),
                       ),
                     )
                   : Text(
-                      "You can resend the code in $seconds seconds",
+                      "You can resend the code in $secondsRemaining seconds",
                       style: context.textTheme.bodyLarge?.copyWith(
                         color: context.colorScheme.onSurfaceVariant,
                         fontWeight: FontWeight.w500,

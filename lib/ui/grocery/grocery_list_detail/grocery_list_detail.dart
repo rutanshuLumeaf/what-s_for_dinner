@@ -9,3 +9,5 @@ import 'package:whats_for_dinner/utils/common_button.dart';
 
 part 'grocery_list_detail_screen.dart';
 part 'grocery_list_detail_provider.dart';
+part 'components/grocery_detail.dart';
+part 'components/item_details.dart';

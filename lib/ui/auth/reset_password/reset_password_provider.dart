@@ -7,22 +7,21 @@ final class ResetPasswordProvider extends BaseProvider {
   final TextEditingController confirmPasswordController = TextEditingController();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-   bool _isPasswordObscure = true;
-   bool _isConfirmPasswordObscure = true;
+   bool isPasswordObscure = true;
+   bool isConfirmPasswordObscure = true;
 
   void togglePasswordObscure() {
-    _isPasswordObscure = !_isPasswordObscure;
+    isPasswordObscure = !isPasswordObscure;
     notifyListeners();
   }
 
   void toggleConfirmPasswordObscure() {
-    _isConfirmPasswordObscure = !_isConfirmPasswordObscure;
+    isConfirmPasswordObscure = !isConfirmPasswordObscure;
     notifyListeners();
   }
 
-  void _validateForm() {
+  void onSaveChanges() {
     if (formKey.currentState!.validate()) {
-      context.showSuccessMessage(title: "Password reset successfully");
       context.navigator.pushNamedAndRemoveUntil(SignInScreen.routeName, (route) => false,);
     }
   }

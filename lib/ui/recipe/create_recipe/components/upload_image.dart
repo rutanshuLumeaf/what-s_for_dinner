@@ -1,25 +1,21 @@
 part of '../create_recipe.dart';
 
-
-class _UploadImage extends StatelessWidget {
-  const _UploadImage({
-    required this.selectedImage,
-    required this.onTap,
-    required this.onRemove,
-  });
-
-  final XFile? selectedImage;
-  final VoidCallback onTap;
-  final VoidCallback onRemove;
+class UploadImage extends StatelessWidget {
+  const UploadImage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final selectedImage = context.select<CreateRecipeProvider, XFile?>(
+          (value) => value.selectedImage,
+    );
+    final provider = context.read<CreateRecipeProvider>();
+
     if (selectedImage != null) {
       return Stack(
         clipBehavior: Clip.none,
         children: [
           CommonButton.cupertino(
-            onTap: onTap,
+            onTap: () => provider.openImagePicker(),
             child: DashedBorderContainer(
               strokeWidth: 6,
               dashGap: 6,
@@ -33,7 +29,7 @@ class _UploadImage extends StatelessWidget {
                   height: 182,
                   width: double.infinity,
                   child: Image.file(
-                    File(selectedImage!.path),
+                    File(selectedImage.path),
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -44,7 +40,7 @@ class _UploadImage extends StatelessWidget {
             top: -13,
             right: -13,
             child: CommonButton.cupertino(
-              onTap: onRemove,
+              onTap: () => provider.removeImage(),
               child: Container(
                 height: 26,
                 padding: const EdgeInsets.all(Spacing.small),
@@ -60,8 +56,9 @@ class _UploadImage extends StatelessWidget {
         ],
       );
     }
+
     return CommonButton.cupertino(
-      onTap: onTap,
+      onTap: () => provider.openImagePicker(),
       child: DashedBorderContainer(
         strokeWidth: 6,
         dashGap: 6,
@@ -98,17 +95,31 @@ class _UploadImage extends StatelessWidget {
   }
 }
 
-class _ImageUploadBottomSheet extends StatelessWidget {
+class ImageUploadBottomSheet extends StatelessWidget {
   final void Function(XFile file)? onImageSelected;
 
-  const _ImageUploadBottomSheet({required this.onImageSelected});
+  const ImageUploadBottomSheet({super.key, required this.onImageSelected});
+
+  static void show(
+      BuildContext context, {
+        required void Function(XFile file) onImageSelected,
+      }) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (ctx) => SizedBox(
+        width: context.width,
+        child: ImageUploadBottomSheet(onImageSelected: onImageSelected),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: context.width,
-      margin:
-      EdgeInsets.all(Spacing.small) +
+      margin: EdgeInsets.all(Spacing.small) +
           EdgeInsets.only(bottom: context.padding.bottom),
       padding: EdgeInsets.symmetric(
         vertical: Spacing.xSmall,
@@ -131,7 +142,6 @@ class _ImageUploadBottomSheet extends StatelessWidget {
             ),
           ),
           const Gap(Spacing.normal),
-
           ImagePickerWidget(
             fromCamera: true,
             onSelect: (file) {
@@ -139,24 +149,21 @@ class _ImageUploadBottomSheet extends StatelessWidget {
               onImageSelected?.call(file);
             },
             child: _ImageSheetTile(
-              icon: Assets.icons.recipe.icCamera.svg(),
+              icon: Assets.icons.recipe.icCamera.path,
               label: "Take Photo",
             ),
           ),
-
           const Gap(Spacing.medium),
-
           ImagePickerWidget(
             onSelect: (file) {
               context.navigator.pop();
               onImageSelected?.call(file);
             },
             child: _ImageSheetTile(
-              icon: Assets.icons.recipe.icGallery.svg(),
+              icon: Assets.icons.recipe.icGallery.path,
               label: "Choose from Gallery",
             ),
           ),
-
           const Gap(Spacing.xSmall),
         ],
       ),
@@ -165,7 +172,7 @@ class _ImageUploadBottomSheet extends StatelessWidget {
 }
 
 class _ImageSheetTile extends StatelessWidget {
-  final Widget icon;
+  final String icon;
   final String label;
 
   const _ImageSheetTile({required this.icon, required this.label});
@@ -195,7 +202,7 @@ class _ImageSheetTile extends StatelessWidget {
                 color: context.colorScheme.surfaceContainerLow,
               ),
             ),
-            child: icon,
+            child: SvgPicture.asset(icon),
           ),
           const Gap(Spacing.medium),
           Text(
@@ -210,4 +217,3 @@ class _ImageSheetTile extends StatelessWidget {
     );
   }
 }
-

@@ -178,6 +178,8 @@ class _IngredientCard extends StatelessWidget {
                 const Gap(Spacing.small),
                 Expanded(
                   child: Text(
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     ingredient.name,
                     style: context.textTheme.bodyMedium?.copyWith(
                       color: context.colorScheme.onSurface,
@@ -197,6 +199,7 @@ class _IngredientCard extends StatelessWidget {
                     duration: 200.milliseconds,
                   ),
                   child: Container(
+                    alignment: Alignment.center,
                     padding: const EdgeInsets.symmetric(
                       horizontal: Spacing.normal,
                       vertical: Spacing.small,
@@ -205,7 +208,7 @@ class _IngredientCard extends StatelessWidget {
                       color: context.colorScheme.secondaryContainer,
                       borderRadius: ShapeBorderRadius.medium,
                     ),
-                    child: Assets.icons.home.icRecipeCellOptions.svg(),
+                    child: Icon(Icons.more_vert,color: context.colorScheme.onSurfaceVariant,),
                   ),
                   itemBuilder: (context) => [
                     PopupMenuItem<String>(
@@ -213,7 +216,7 @@ class _IngredientCard extends StatelessWidget {
                       padding: EdgeInsets.zero,
                       child: IntrinsicWidth(
                         child: PopUpOptionsMenu(
-                          options: _IngredientOptions(
+                          options: IngredientOptions(
                             onEdit: onEdit,
                             onDelete: onDelete,
                           ),
@@ -233,11 +236,15 @@ class _IngredientCard extends StatelessWidget {
               children: [
                 Assets.icons.recipe.icQuantity.svg(),
                 const Gap(Spacing.small),
-                Text(
-                  "${ingredient.quantity} ${ingredient.unit.split(' ').first}",
-                  style: context.textTheme.bodyMedium?.copyWith(
-                    color: context.colorScheme.onSurface,
-                    fontWeight: FontWeight.w600,
+                Expanded(
+                  child: Text(
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    "${ingredient.quantity} ${ingredient.unit.split(' ').first}",
+                    style: context.textTheme.bodyMedium?.copyWith(
+                      color: context.colorScheme.onSurface,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
@@ -253,6 +260,8 @@ class _IngredientCard extends StatelessWidget {
                 const Gap(Spacing.small),
                 Expanded(
                   child: Text(
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     ingredient.notes,
                     style: context.textTheme.bodyMedium?.copyWith(
                       color: context.colorScheme.onSurface,

@@ -1,10 +1,22 @@
-part of 'recipe.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:gap/gap.dart';
+import 'package:whats_for_dinner/components/components.dart';
+import 'package:whats_for_dinner/core/core.dart';
+import 'package:whats_for_dinner/generated/assets.gen.dart';
+import 'package:whats_for_dinner/model/recipe_model.dart';
+import 'package:whats_for_dinner/resources/resources.dart';
+import 'package:whats_for_dinner/ui/recipe/recipe_preview/recipe_preview.dart';
+import 'package:whats_for_dinner/utils/common_button.dart';
+import 'package:whats_for_dinner/utils/enum.dart';
+import 'package:whats_for_dinner/utils/network_image_builder.dart';
 
 class RecipeCell extends StatelessWidget {
-  final Recipe recipe;
+  final RecipeModel recipeModel;
   final bool isMealPlan;
 
-  const RecipeCell({super.key, required this.recipe, this.isMealPlan = false});
+  const RecipeCell(
+      {super.key, required this.recipeModel, this.isMealPlan = false});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +28,7 @@ class RecipeCell extends StatelessWidget {
           },
           child: Container(
             padding:
-                const EdgeInsets.symmetric(horizontal: Spacing.small) +
+            EdgeInsets.symmetric(horizontal: Spacing.small) +
                 const EdgeInsets.only(
                   top: Spacing.small,
                   bottom: Spacing.medium,
@@ -26,7 +38,7 @@ class RecipeCell extends StatelessWidget {
               borderRadius: ShapeBorderRadius.normal,
               boxShadow: [
                 BoxShadow(
-                  color: context.colorScheme.shadow.withColorOpacity(0.12),
+                  color: context.colorScheme.shadow.withColorOpacity(.12),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),
@@ -45,14 +57,12 @@ class RecipeCell extends StatelessWidget {
                       width: 0.8,
                     ),
                   ),
-                  child: ClipRRect(
+                  child: NetworkImageBuilder(
+                    imageUrl: recipeModel.imageUrl,
                     borderRadius: ShapeBorderRadius.small,
-                    child: NetworkImageBuilder(
-                      imageUrl: recipe.imageUrl,
-                      height: 80,
-                      width: 80,
-                      boxFit: BoxFit.cover,
-                    ),
+                    height: 80,
+                    width: 80,
+                    boxFit: BoxFit.cover,
                   ),
                 ),
 
@@ -63,7 +73,7 @@ class RecipeCell extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        recipe.name,
+                        recipeModel.name,
                         style: context.textTheme.bodyMedium?.copyWith(
                           fontWeight: FontWeight.w600,
                           color: context.colorScheme.onSurface,
@@ -71,20 +81,20 @@ class RecipeCell extends StatelessWidget {
                       ),
 
                       const Gap(Spacing.small),
-
+                      ///recipe category container
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: Spacing.small,
                           vertical: Spacing.xSmall,
                         ),
                         decoration: BoxDecoration(
-                          color: recipe.category.background(context),
+                          color: recipeModel.category.background(context),
                           borderRadius: ShapeBorderRadius.xLarge,
                         ),
                         child: Text(
-                          recipe.category.label,
+                          recipeModel.category.label,
                           style: context.textTheme.bodySmall?.copyWith(
-                            color: recipe.category.textColor(context),
+                            color: recipeModel.category.textColor(context),
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -93,18 +103,18 @@ class RecipeCell extends StatelessWidget {
                       const Gap(Spacing.small),
 
                       _RecipeCellItemDetails(
-                        icon: Assets.icons.home.icKcal.svg(),
-                        details: "${recipe.kcal} kcal",
+                        icon: Assets.icons.home.icKcal.path,
+                        details: "${recipeModel.kcal} kcal",
                       ),
                       const Gap(Spacing.small),
                       _RecipeCellItemDetails(
-                        icon: Assets.icons.home.icItemsBlack.svg(),
-                        details: "${recipe.items} Items",
+                        icon: Assets.icons.home.icItemsBlack.path,
+                        details: "${recipeModel.items} Items",
                       ),
                       const Gap(Spacing.small),
                       _RecipeCellItemDetails(
-                        icon: Assets.icons.home.icPeopleBlack.svg(),
-                        details: "${recipe.people} People",
+                        icon: Assets.icons.home.icPeopleBlack.path,
+                        details: "${recipeModel.people} People",
                       ),
                     ],
                   ),
@@ -115,7 +125,7 @@ class RecipeCell extends StatelessWidget {
         ),
 
         if (!isMealPlan)
-          Positioned(
+          ...[ Positioned(
             top: 12,
             right: 12,
             child: PopupMenuButton<String>(
@@ -130,30 +140,31 @@ class RecipeCell extends StatelessWidget {
                 duration: 200.milliseconds,
               ),
               child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: Spacing.normal,
-                  vertical: Spacing.small,
-                ),
+                alignment: Alignment.center,
+                height: 36,
+                width: 36,
                 decoration: BoxDecoration(
                   color: context.colorScheme.secondaryContainer,
                   borderRadius: ShapeBorderRadius.medium,
                 ),
-                child: Assets.icons.home.icRecipeCellOptions.svg(),
+                child: Icon(Icons.more_vert,color: context.colorScheme.onSurfaceVariant,),
               ),
-              itemBuilder: (context) => const [
+              itemBuilder: (context) =>
+              [
                 PopupMenuItem<String>(
                   enabled: false,
                   padding: EdgeInsets.zero,
                   child: IntrinsicWidth(
-                    child: PopUpOptionsMenu(options: _RecipeOptionsMenu()),
+                    child: PopUpOptionsMenu(
+                        options: const _RecipeOptionsMenu()),
                   ),
                 ),
               ],
             ),
           ),
-
+          ],
         if (isMealPlan)
-          Positioned(
+          ...[ Positioned(
             bottom: 12,
             right: 12,
             child: SizedBox(
@@ -174,6 +185,7 @@ class RecipeCell extends StatelessWidget {
               ),
             ),
           ),
+          ],
       ],
     );
   }
@@ -188,30 +200,31 @@ class _RecipeOptionsMenu extends StatelessWidget {
       children: [
         PopUpMenuItem(
           title: "Recipe Details",
-          icon: Assets.icons.home.icEye.svg(),
-          onTap: () {},
+          icon: Assets.icons.home.icEye.path,
+          onTap: () {
+            context.navigator.pushNamed(RecipePreviewScreen.routeName);
+          },
         ),
         PopUpMenuItem(
           title: "Edit Recipe",
-          icon: Assets.icons.home.icReceipeEdit.svg(),
+          icon: Assets.icons.home.icReceipeEdit.path,
           onTap: () {},
         ),
         PopUpMenuItem(
           title: "Export Recipe",
-          icon: Assets.icons.home.icExport.svg(),
+          icon: Assets.icons.home.icExport.path,
           onTap: () {},
         ),
         PopUpMenuItem(
           title: "Share Recipe",
-          icon: Assets.icons.home.icShare.svg(),
+          icon: Assets.icons.home.icShare.path,
           onTap: () {},
         ),
         PopUpMenuItem(
           title: "Delete Recipe",
-          icon: Assets.icons.home.icDelete.svg(),
+          icon: Assets.icons.home.icDelete.path,
           isDelete: true,
           onTap: () {
-            context.navigator.pop();
             CommonBottomSheet.show(
               context,
               icon: Assets.icons.home.icDelete.svg(height: 34),
@@ -232,7 +245,7 @@ class _RecipeOptionsMenu extends StatelessWidget {
 }
 
 class _RecipeCellItemDetails extends StatelessWidget {
-  final Widget icon;
+  final String icon;
   final String details;
 
   const _RecipeCellItemDetails({required this.icon, required this.details});
@@ -242,7 +255,9 @@ class _RecipeCellItemDetails extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        SizedBox(width: 20, height: 20, child: Center(child: icon)),
+        SizedBox(width: 20,
+            height: 20,
+            child: Center(child: SvgPicture.asset(icon))),
         const Gap(Spacing.xSmall),
         Expanded(
           child: Text(

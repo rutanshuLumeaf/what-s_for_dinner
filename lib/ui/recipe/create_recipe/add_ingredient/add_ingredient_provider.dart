@@ -27,18 +27,14 @@ class IngredientModel {
     );
   }
 }
+
 final class AddIngredientProvider extends BaseProvider {
   AddIngredientProvider({
     required super.context,
     IngredientModel? existing,
-  }) {
-    if (existing != null) {
-      ingredientNameController.text = existing.name;
-      quantityController.text = existing.quantity;
-      selectedUnit = IngredientUnit.fromLabel(existing.unit);
-      notesController.text = existing.notes;
-    }
-  }
+  }) : _existing = existing;
+
+  final IngredientModel? _existing;
 
   final TextEditingController ingredientNameController = TextEditingController();
   final TextEditingController quantityController = TextEditingController();
@@ -48,6 +44,15 @@ final class AddIngredientProvider extends BaseProvider {
   final List<IngredientUnit> units = IngredientUnit.values;
 
   IngredientUnit? selectedUnit;
+
+  @override
+  void initState() {
+    if (_existing == null) return;
+    ingredientNameController.text = _existing.name;
+    quantityController.text = _existing.quantity;
+    selectedUnit = IngredientUnit.fromLabel(_existing.unit);
+    notesController.text = _existing.notes;
+  }
 
   void selectUnit(IngredientUnit? value) {
     selectedUnit = value;

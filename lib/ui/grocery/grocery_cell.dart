@@ -44,19 +44,19 @@ class GroceryCell extends StatelessWidget {
                 Gap(Spacing.medium),
 
                 _InfoRow(
-                  icon: Assets.icons.grocery.icCalendar.svg(),
+                  icon: Assets.icons.grocery.icCalendar.path,
                   text: grocery.date,
                 ),
                 Gap(Spacing.small),
 
                 _InfoRow(
-                  icon: Assets.icons.grocery.icPeople.svg(),
+                  icon: Assets.icons.grocery.icPeople.path,
                   text: "${grocery.people} People",
                 ),
                 Gap(Spacing.small),
 
                 _InfoRow(
-                  icon: Assets.icons.grocery.icItem.svg(),
+                  icon: Assets.icons.grocery.icItem.path,
                   text: "${grocery.totalItems} Items",
                 ),
 
@@ -70,6 +70,7 @@ class GroceryCell extends StatelessWidget {
                 color: Colors.transparent,
                 elevation: 0,
                 child: Container(
+                  alignment: Alignment.center,
                   padding: const EdgeInsets.symmetric(
                     horizontal: Spacing.normal,
                     vertical: Spacing.small,
@@ -78,7 +79,7 @@ class GroceryCell extends StatelessWidget {
                     color: context.colorScheme.secondaryContainer,
                     borderRadius: ShapeBorderRadius.medium,
                   ),
-                  child: Assets.icons.home.icRecipeCellOptions.svg(),
+                  child: Icon(Icons.more_vert,color: context.colorScheme.onSurfaceVariant,),
                 ),
                 itemBuilder: (context) => const [
                   PopupMenuItem(
@@ -112,7 +113,7 @@ class GroceryCell extends StatelessWidget {
 
 
 class _InfoRow extends StatelessWidget {
-  final Widget icon;
+  final String icon;
   final String text;
 
   const _InfoRow({required this.icon, required this.text});
@@ -121,7 +122,7 @@ class _InfoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        icon,
+        SvgPicture.asset(icon),
         Gap(Spacing.xSmall),
         Text(
           text,

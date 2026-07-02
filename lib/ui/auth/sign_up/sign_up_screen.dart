@@ -29,15 +29,15 @@ class _Body extends StatelessWidget {
     final provider = context.read<SignUpProvider>();
 
     final obscure = context.select<SignUpProvider, bool>(
-      (value) => value._isObscure,
+      (value) => value.isPasswordObscure,
     );
 
     final confirmObscure = context.select<SignUpProvider, bool>(
-      (value) => value._isConfirmObscure,
+      (value) => value.isConfirmPasswordObscure,
     );
 
-    final agree = context.select<SignUpProvider, bool>(
-      (value) => value._isAgree,
+    final isTermsAndPrivacyChecked = context.select<SignUpProvider, bool>(
+      (value) => value.isTermsAndPrivacyChecked,
     );
 
     return Padding(
@@ -89,20 +89,17 @@ class _Body extends StatelessWidget {
             const Gap(Spacing.normal),
 
             EmailField(
-              labelText: "Email Address",
-              passController: provider.emailController,
+              controller: provider.emailController,
               hintText: "Enter your email address",
-              textInputAction: TextInputAction.next,
             ),
 
             const Gap(Spacing.normal),
 
             PasswordField(
               hintText: "Create a password",
-              labelText: "Password",
-              passController: provider.passwordController,
+              controller: provider.passwordController,
               isObscure: obscure,
-              toggleObscure: provider.toggleObscure,
+              toggleObscure: provider.togglePasswordObscure,
               textInputAction: TextInputAction.next,
             ),
 
@@ -115,22 +112,22 @@ class _Body extends StatelessWidget {
             PasswordField(
               hintText: "Re-enter your password",
               labelText: "Confirm Password",
-              passController: provider.confirmPasswordController,
+              controller: provider.confirmPasswordController,
               isObscure: confirmObscure,
-              toggleObscure: provider.toggleConfirmObscure,
+              toggleObscure: provider.toggleConfirmPasswordObscure,
               textInputAction: TextInputAction.done,
               matchController: provider.passwordController,
             ),
             Gap(Spacing.normal),
             CommonButton.cupertino(
               onTap: () {
-                provider.toggleAgree();
+                provider.toggleTermsAndPrivacy();
               },
               child: Row(
                 children: [
                   Checkbox(
-                    value: agree,
-                    onChanged: (value) => {provider.toggleAgree()},
+                    value: isTermsAndPrivacyChecked,
+                    onChanged: (value) => provider.toggleTermsAndPrivacy(),
                   ),
                   Gap(Spacing.small),
                   Expanded(
@@ -164,7 +161,7 @@ class _Body extends StatelessWidget {
             PrimaryButton(
               width: context.width,
               onTap: () {
-                provider.validateAndSubmit();
+                provider.onCreateAccount();
               },
               child: Text(
                 "Create Account",
@@ -177,30 +174,11 @@ class _Body extends StatelessWidget {
 
             const Gap(Spacing.xLarge),
 
-            Row(
-              children: [
-                const Expanded(child: Divider()),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: Spacing.medium,
-                  ),
-                  child: Text(
-                    "Or continue with",
-                    style: context.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: context.colorScheme.surfaceTint,
-                    ),
-                  ),
-                ),
-                const Expanded(child: Divider()),
-              ],
-            ),
+            SocialLoginButtons(onGoogleSignIn: () {
 
-            const Gap(Spacing.xLarge),
+            }, onAppleSignIn: () {
 
-            SignInWithGoogle(),
-            const Gap(Spacing.medium),
-            SignInWithApple(),
+            },),
             Gap(Spacing.xxLarge),
             Center(
               child: RichText(

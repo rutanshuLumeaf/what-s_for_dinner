@@ -80,6 +80,8 @@ enum IngredientUnit {
   final String label;
 
   const IngredientUnit({required this.label});
+  @override
+  String toString() => label;
 
 
 

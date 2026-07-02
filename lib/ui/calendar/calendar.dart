@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
@@ -14,3 +15,6 @@ import 'package:whats_for_dinner/utils/enum.dart';
 part 'calendar_screen.dart';
 part 'calendar_provider.dart';
 part 'components/add_meal_bottom_sheet.dart';
+part 'components/calendar_widget.dart';
+part 'components/selected_date_and_add_plan.dart';
+part 'components/empty_view.dart';

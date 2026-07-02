@@ -5,7 +5,7 @@ import 'package:whats_for_dinner/utils/app_constant.dart';
 import 'package:whats_for_dinner/utils/common_button.dart';
 
 class EmailField extends StatelessWidget {
-  final TextEditingController passController;
+  final TextEditingController controller;
   final String? hintText;
   final String? Function(String? value)? validator;
   final TextInputAction? textInputAction;
@@ -13,7 +13,7 @@ class EmailField extends StatelessWidget {
 
   const EmailField({
     super.key,
-    required this.passController,
+    required this.controller,
     this.hintText,
     this.validator,
     this.textInputAction,
@@ -24,8 +24,9 @@ class EmailField extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppInputField(
       hintText: hintText,
+
       keyboardType: TextInputType.emailAddress,
-      controller: passController,
+      controller: controller,
       validator: (value) {
         if(value == null || value.isEmpty) {
           return "Please enter your email address";
@@ -35,14 +36,14 @@ class EmailField extends StatelessWidget {
         }
         return null;
       },
-      textInputAction: textInputAction,
-      labelText: labelText,
+      textInputAction: TextInputAction.next,
+      labelText: labelText ?? "Email Address",
     );
   }
 }
 
 class PasswordField extends StatelessWidget {
-  final TextEditingController passController;
+  final TextEditingController controller;
   final TextEditingController? matchController;
   final String? hintText;
   final bool isObscure;
@@ -56,7 +57,7 @@ class PasswordField extends StatelessWidget {
 
   const PasswordField({
     super.key,
-    required this.passController,
+    required this.controller,
     this.matchController,
     this.hintText,
     required this.isObscure,
@@ -72,11 +73,11 @@ class PasswordField extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppInputField(
       hintText: hintText,
-      controller: passController,
+      controller: controller,
       obscureText: isObscure,
       keyboardType: TextInputType.visiblePassword,
       textInputAction: textInputAction,
-      labelText: labelText,
+      labelText: labelText ?? "Password",
       onChanged: onChanged,
       validator: (value) {
         if (value == null || value.isEmpty) {

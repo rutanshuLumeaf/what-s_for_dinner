@@ -10,15 +10,6 @@ final class CreateRecipeProvider extends BaseProvider {
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  @override
-  void dispose() {
-    recipeNameController.dispose();
-    categoryController.dispose();
-    servingSizeController.dispose();
-    keywordsController.dispose();
-    super.dispose();
-  }
-
   final List<String> categories = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
 
   String? selectedCategory;
@@ -31,6 +22,13 @@ final class CreateRecipeProvider extends BaseProvider {
   void selectCategory(String? value) {
     selectedCategory = value;
     notifyListeners();
+  }
+
+  void openImagePicker() {
+    ImageUploadBottomSheet.show(
+      context,
+      onImageSelected: (file) => onImageSelected(file),
+    );
   }
 
   void removeImage() {
@@ -82,13 +80,24 @@ final class CreateRecipeProvider extends BaseProvider {
   void save() {
     final isFormValid = formKey.currentState?.validate() ?? false;
 
-    ingredientsError = ingredients.isEmpty ? "Please add at least one ingredient" : null;
-    imageError = selectedImage == null ? "Please upload a recipe image" : null;
+    ingredientsError =
+    ingredients.isEmpty ? "Please add at least one ingredient" : null;
+    imageError =
+    selectedImage == null ? "Please upload a recipe image" : null;
 
     notifyListeners();
 
     if (isFormValid && ingredientsError == null && imageError == null) {
       context.navigator.pop();
     }
+  }
+
+  @override
+  void dispose() {
+    recipeNameController.dispose();
+    categoryController.dispose();
+    servingSizeController.dispose();
+    keywordsController.dispose();
+    super.dispose();
   }
 }

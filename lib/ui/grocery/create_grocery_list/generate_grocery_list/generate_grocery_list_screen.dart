@@ -18,7 +18,7 @@ class GenerateGroceryListScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.read<GenerateGroceryListProvider>();
     final isGenerated = context.select<GenerateGroceryListProvider, bool>(
-      (value) => value.isGenerated,
+          (value) => value.isGenerated,
     );
 
     return GradientScaffold(
@@ -69,20 +69,18 @@ class GenerateGroceryListScreen extends StatelessWidget {
                   },
                 ),
               ],
-
-              if (isGenerated) ...[Gap(Spacing.normal), _GeneratedView()],
+              if (isGenerated) ...[Gap(Spacing.normal), GeneratedView()],
             ],
           ),
         ),
       ),
       bottomNavigationBar: Padding(
-        padding:
-            const EdgeInsets.all(Spacing.normal) +
+        padding: const EdgeInsets.all(Spacing.normal) +
             EdgeInsets.only(bottom: context.padding.bottom),
         child: PrimaryButton(
-          onTap: () => provider.validateForm(),
+          onTap: () => isGenerated ? provider.saveList() : provider.onSubmit(),
           child: Text(
-            "Generate Grocery",
+            isGenerated ? "Save List" : "Generate Grocery",
             style: context.textTheme.bodyLarge?.copyWith(
               fontWeight: FontWeight.w500,
               color: context.colorScheme.secondary,
@@ -94,383 +92,31 @@ class GenerateGroceryListScreen extends StatelessWidget {
   }
 }
 
-class _DateDisplay extends StatelessWidget {
-  final bool isCompact;
 
-  const _DateDisplay({this.isCompact = false});
-
-  @override
-  Widget build(BuildContext context) {
-    final tab = context.select<GenerateGroceryListProvider, DateSelectionTab>(
-      (value) => value.selectionTab,
-    );
-    final isSingleInMulti = context.select<GenerateGroceryListProvider, bool>(
-      (value) => value.isMultiSingleSelection,
-    );
-
-    return switch (tab) {
-      DateSelectionTab.singleDate => _SingleDateRow(isCompact: isCompact),
-      DateSelectionTab.dateRange => _RangeDateRow(isCompact: isCompact),
-      DateSelectionTab.multipleDates =>
-        isSingleInMulti
-            ? _SingleDateRow(isCompact: isCompact)
-            : _MultiDateRow(isCompact: isCompact),
-    };
-  }
-}
-
-class _SingleDateRow extends StatelessWidget {
-  final bool isCompact;
-
-  const _SingleDateRow({this.isCompact = false});
+class _EmptyView extends StatelessWidget {
+  const _EmptyView();
 
   @override
   Widget build(BuildContext context) {
-    final tab = context.select<GenerateGroceryListProvider, DateSelectionTab>(
-      (value) => value.selectionTab,
-    );
-    final label = tab == DateSelectionTab.multipleDates
-        ? context.select<GenerateGroceryListProvider, String>(
-            (value) => value.multiDatePreviewLabel,
-          )
-        : context.select<GenerateGroceryListProvider, String>(
-            (value) => value.singleDateLabel,
-          );
-
-    return Row(
-      children: [
-        Assets.icons.grocery.icCalendar.svg(
-          colorFilter: ColorFilter.mode(
-            context.colorScheme.primary,
-            BlendMode.srcIn,
-          ),
-          height: 26,
-        ),
-        Gap(Spacing.small),
-        Text(
-          label,
-          style:
-              (isCompact
-                      ? context.textTheme.bodyMedium
-                      : context.textTheme.bodyLarge)
-                  ?.copyWith(
-                    color: context.colorScheme.onSurface,
-                    fontWeight: FontWeight.w600,
-                  ),
-        ),
-      ],
-    );
-  }
-}
-
-class _RangeDateRow extends StatelessWidget {
-  final bool isCompact;
-
-  const _RangeDateRow({this.isCompact = false});
-
-  @override
-  Widget build(BuildContext context) {
-    final label = context.select<GenerateGroceryListProvider, String>(
-      (value) => value.rangeDateLabel,
-    );
-
-    return Row(
-      children: [
-        Assets.icons.grocery.icCalendar.svg(
-          colorFilter: ColorFilter.mode(
-            context.colorScheme.primary,
-            BlendMode.srcIn,
-          ),
-          height: 26,
-        ),
-        Gap(Spacing.small),
-        Text(
-          label,
-          style:
-              (isCompact
-                      ? context.textTheme.bodyMedium
-                      : context.textTheme.bodyLarge)
-                  ?.copyWith(
-                    color: context.colorScheme.onSurface,
-                    fontWeight: FontWeight.w600,
-                  ),
-        ),
-      ],
-    );
-  }
-}
-
-class _MultiDateRow extends StatelessWidget {
-  final bool isCompact;
-
-  const _MultiDateRow({this.isCompact = false});
-
-  @override
-  Widget build(BuildContext context) {
-    final label = context.select<GenerateGroceryListProvider, String>(
-      (value) => value.multiDatePreviewLabel,
-    );
-
-    if (label.isEmpty) return const SizedBox.shrink();
-
-    return CommonButton.cupertino(
-      onTap: () =>
-          context.read<GenerateGroceryListProvider>().openSelectedDatesSheet(),
-      child: Row(
-        children: [
-          Assets.icons.grocery.icCalendar.svg(
-            colorFilter: ColorFilter.mode(
-              context.colorScheme.primary,
-              BlendMode.srcIn,
-            ),
-            height: 26,
-          ),
-          Gap(Spacing.small),
-          Expanded(
-            child: Text(
-              label,
-              style:
-                  (isCompact
-                          ? context.textTheme.bodyMedium
-                          : context.textTheme.bodyLarge)
-                      ?.copyWith(
-                        color: context.colorScheme.onSurface,
-                        fontWeight: FontWeight.w600,
-                      ),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          Gap(Spacing.small),
-          Text(
-            "See all",
-            style: context.textTheme.bodyMedium?.copyWith(
-              color: context.colorScheme.primary,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          Icon(
-            Icons.arrow_forward_ios_rounded,
-            size: 16,
-            color: context.colorScheme.primary,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _GeneratedView extends StatelessWidget {
-  const _GeneratedView();
-
-  @override
-  Widget build(BuildContext context) {
-    final groceryName = context.select<GenerateGroceryListProvider, String>(
-      (value) => value.groceryListName,
-    );
-    final servingSize = context.select<GenerateGroceryListProvider, String>(
-      (value) => value.servingSize,
-    );
-
-    final radius = ShapeBorderRadius.large;
-
     return Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: Spacing.normal,
-            vertical: Spacing.large,
-          ),
-          decoration: BoxDecoration(
-            color: context.colorScheme.surface,
-            borderRadius: radius,
-            border: GradientBorderContainer(
-              width: 2,
-              borderRadius: radius,
-              gradient: AppGradients.ingredientActiveBorderGradient,
-            ),
-          ),
-          child: Column(
-            children: [
-              const _DateDisplay(isCompact: true),
-
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: Spacing.medium),
-                child: Divider(),
-              ),
-
-              Row(
-                children: [
-                  Assets.icons.grocery.icItem.svg(
-                    colorFilter: ColorFilter.mode(
-                      context.colorScheme.primary,
-                      BlendMode.srcIn,
-                    ),
-                    height: 26,
-                  ),
-                  Gap(Spacing.small),
-                  Text(
-                    groceryName,
-                    style: context.textTheme.bodyMedium?.copyWith(
-                      color: context.colorScheme.onSurface,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: Spacing.medium),
-                child: Divider(),
-              ),
-
-              Row(
-                children: [
-                  Assets.icons.grocery.icPeople.svg(
-                    colorFilter: ColorFilter.mode(
-                      context.colorScheme.primary,
-                      BlendMode.srcIn,
-                    ),
-                    height: 26,
-                  ),
-                  Gap(Spacing.small),
-                  Text(
-                    "$servingSize People",
-                    style: context.textTheme.bodyMedium?.copyWith(
-                      color: context.colorScheme.onSurface,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-            ],
+        Text(
+          "No Items added",
+          textAlign: TextAlign.center,
+          style: context.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w600,
+            color: context.colorScheme.onSurface,
           ),
         ),
-
-        Gap(Spacing.large),
-
-        Container(
-          padding: EdgeInsets.symmetric(
-            vertical: Spacing.large,
-            horizontal: Spacing.normal,
-          ),
-          decoration: BoxDecoration(
-            borderRadius: ShapeBorderRadius.large,
-            border: Border.all(color: context.colorScheme.outline),
-          ),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  Assets.icons.grocery.icTotalItems.svg(),
-                  Gap(Spacing.xSmall),
-                  Text(
-                    "5 Items",
-                    style: context.textTheme.bodyLarge?.copyWith(
-                      color: context.colorScheme.onSurface,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  Spacer(),
-                  CommonButton.cupertino(
-                    onTap: () {
-                      context.navigator.pushNamed(AddItemScreen.routeName);
-                    },
-                    child: Container(
-                      height: 32,
-                      alignment: Alignment.center,
-                      padding: EdgeInsets.symmetric(horizontal: Spacing.small),
-                      decoration: BoxDecoration(
-                        color: context.colorScheme.secondary,
-                        borderRadius: ShapeBorderRadius.xLarge,
-                        border: Border.all(color: context.colorScheme.primary),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(Icons.add, color: context.colorScheme.primary),
-                          Text(
-                            "Add Items",
-                            style: context.textTheme.bodyMedium?.copyWith(
-                              fontWeight: FontWeight.w400,
-                              color: context.colorScheme.primary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              Gap(Spacing.xLarge),
-              Row(
-                children: [
-                  Text(
-                    "Onion",
-                    style: context.textTheme.bodyLarge?.copyWith(
-                      color: context.colorScheme.onSurfaceVariant,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  Spacer(),
-                  Text(
-                    "1kg",
-                    style: context.textTheme.bodyMedium?.copyWith(
-                      color: context.colorScheme.onSurfaceVariant,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  Gap(Spacing.medium),
-                  Assets.icons.grocery.icEdit.svg(),
-                ],
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: Spacing.medium),
-                child: Divider(),
-              ), Row(
-                children: [
-                  Text(
-                    "Paneer",
-                    style: context.textTheme.bodyLarge?.copyWith(
-                      color: context.colorScheme.onSurfaceVariant,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  Spacer(),
-                  Text(
-                    "400g",
-                    style: context.textTheme.bodyMedium?.copyWith(
-                      color: context.colorScheme.onSurfaceVariant,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  Gap(Spacing.medium),
-                  Assets.icons.grocery.icEdit.svg(),
-                ],
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: Spacing.medium),
-                child: Divider(),
-              ), Row(
-                children: [
-                  Text(
-                    "Onion",
-                    style: context.textTheme.bodyLarge?.copyWith(
-                      color: context.colorScheme.onSurfaceVariant,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  Spacer(),
-                  Text(
-                    "700g",
-                    style: context.textTheme.bodyMedium?.copyWith(
-                      color: context.colorScheme.onSurfaceVariant,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  Gap(Spacing.medium),
-                  Assets.icons.grocery.icEdit.svg(),
-                ],
-              ),
-            ],
+        const Gap(Spacing.xSmall),
+        Text(
+          textAlign: TextAlign.center,
+          "You haven't added any items for this grocery.",
+          style: context.textTheme.bodyMedium?.copyWith(
+            fontWeight: FontWeight.w400,
+            color: context.colorScheme.onSurfaceVariant,
           ),
         ),
       ],

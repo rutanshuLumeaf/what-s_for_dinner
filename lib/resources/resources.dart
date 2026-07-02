@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:whats_for_dinner/core/core.dart';
 import 'package:whats_for_dinner/generated/fonts.gen.dart';
 
 part 'theme.dart';

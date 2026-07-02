@@ -23,10 +23,7 @@ class CreateRecipeScreen extends StatelessWidget {
     final selectedCategory = context.select<CreateRecipeProvider, String?>(
           (value) => value.selectedCategory,
     );
-    final selectedImage = context.select<CreateRecipeProvider, XFile?>(
-          (value) => value.selectedImage,
-    );
-    // ✦ reactive error strings
+
     final ingredientsError = context.select<CreateRecipeProvider, String?>(
           (value) => value.ingredientsError,
     );
@@ -129,25 +126,7 @@ class CreateRecipeScreen extends StatelessWidget {
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
-                child: _UploadImage(
-                  selectedImage: selectedImage,
-                  onTap: () {
-                    showModalBottomSheet(
-                      context: context,
-                      backgroundColor: Colors.transparent,
-                      isScrollControlled: true,
-                      builder: (ctx) => SizedBox(
-                        width: context.width,
-                        child: _ImageUploadBottomSheet(
-                          onImageSelected: (file) {
-                            provider.onImageSelected(file);
-                          },
-                        ),
-                      ),
-                    );
-                  },
-                  onRemove: () => provider.removeImage(),
-                ),
+                child: UploadImage(),
               ),
 
               if (imageError != null) ...[
@@ -190,41 +169,6 @@ class CreateRecipeScreen extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _IngredientOptions extends StatelessWidget {
-  const _IngredientOptions({
-    required this.onEdit,
-    required this.onDelete,
-  });
-
-  final VoidCallback onEdit;
-  final VoidCallback onDelete;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        PopUpMenuItem(
-          title: "Edit Ingredient",
-          icon: Assets.icons.recipe.icEdit.svg(),
-          onTap: () {
-            context.navigator.pop();
-            onEdit();
-          },
-        ),
-        PopUpMenuItem(
-          title: "Delete Ingredient",
-          icon: Assets.icons.home.icDelete.svg(),
-          isDelete: true,
-          onTap: () {
-            context.navigator.pop();
-            onDelete();
-          },
-        ),
-      ],
     );
   }
 }

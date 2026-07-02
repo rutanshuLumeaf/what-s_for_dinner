@@ -53,7 +53,7 @@ class AppDropdownField<T> extends StatelessWidget {
             hint: Text(
                   hintText,
                   style: hintStyle ??
-                      context.textTheme.bodySmall?.copyWith(
+                      context.textTheme.bodyMedium?.copyWith(
                         color: context.colorScheme.surfaceTint,
                         fontWeight: FontWeight.w400,
                       ),

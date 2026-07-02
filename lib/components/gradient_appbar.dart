@@ -10,6 +10,7 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool? centerTitle;
   final double? height;
   final bool? showDivider;
+  final List<Widget>? actions;
 
   const GradientAppBar({
     super.key,
@@ -22,6 +23,7 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.titleSpacing,
     this.height,
     this.showDivider = false,
+    this.actions,
   });
 
   @override
@@ -31,11 +33,12 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      scrolledUnderElevation: 0, //stops color change on scroll
+      scrolledUnderElevation: 0,
       automaticallyImplyLeading: false,
       centerTitle: centerTitle ?? true,
       toolbarHeight: height ?? kToolbarHeight,
       titleSpacing: titleSpacing,
+
       leading: (showBack ?? false || context.navigator.canPop())
           ? Padding(
         padding: const EdgeInsets.only(left: Spacing.small),
@@ -65,15 +68,19 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
       )
           : null,
+
       title: titleWidget ??
           Text(
             title ?? "",
             style: titleStyle ??
-                context.textTheme.bodyLarge!.copyWith(
+                context.textTheme.bodyLarge?.copyWith(
                   color: context.colorScheme.onSurface,
                   fontWeight: FontWeight.w500,
                 ),
           ),
+
+      actions: actions,
+
       bottom: showDivider
           ? PreferredSize(
         preferredSize: const Size.fromHeight(1),
